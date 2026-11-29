@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -102,6 +104,16 @@ public class Battle {
         }
     }
     public Enemy chooseEnemyTarget() {
+        boolean hasLivingEnemy = false;
+        for (Enemy enemy : enemies) {
+            if (enemy != null && !enemy.isKnockedOut()) {
+                hasLivingEnemy = true;
+                break;
+            }
+        }
+        if (hasLivingEnemy == false) {
+            return null;
+        }
         System.out.println(" ");
         for (int i = 0; i < enemies.length; i++) {
             if (enemies[i] != null && !enemies[i].isKnockedOut()) {
@@ -115,7 +127,6 @@ public class Battle {
         System.out.println("Choose target (number).");
         while (true) {
             int choice = readNumber(enemies.length);
-            
             if (enemies[choice - 1] != null && !enemies[choice - 1].isKnockedOut()) {
                 clearScreen();
                 return enemies[choice - 1];
@@ -149,32 +160,34 @@ public class Battle {
     public animalAndEnemy chooseEitherTarget() {
         System.out.println(" ");
         int i = 0;
-        int j = 0;
+        List<Animal> selectAnimals = new ArrayList<>();
+        List<Enemy> selectEnemies = new ArrayList<>();
+        System.out.println("\nAllies: ");
         for (Animal a : party) {
             if (a != null && !a.isKnockedOut()) {
                 System.out.println((i + 1) + ") " + ORANGE+a.getName()+RESET + CORAL+" (" + a.getHP() + "/" + a.getMaxHp() + ")"+RESET);
+                selectAnimals.add(a);
                 i++;
             }
         }
-        int animalNumbers = i;
+        System.out.println("\nEnemies: ");
         for (Enemy e : enemies) {
             if (e != null && !e.isKnockedOut()) {
                 Intent intent = e.getCurrentIntent();
                 String intentText = (intent != null) ? " [" + intent.type + "]" : "";
                 System.out.println((i + 1) + ") " + GREY+e.getName()+RESET + PURPLE+" (" + e.getHP() + "/" + e.getMaxHp() + ")"+RESET + CYAN + intentText + RESET);
+                selectEnemies.add(e);
                 i++;
-                j++;
             }
         }
-        int enemyNumbers = j;
         while (true) {
-            System.out.println("Choose target (number).");
-            int choice = readNumber(animalNumbers + enemyNumbers);
-            if (choice > 0 && choice <= animalNumbers) {
-                return new animalAndEnemy(party[choice - 1], null);
+            System.out.print("Choose target (number): ");
+            int choice = readNumber(i);
+            if (choice > 0 && choice <= selectAnimals.size()) {
+                return new animalAndEnemy(selectAnimals.get(choice - 1), null);
             }
-            else if (choice <= (animalNumbers + enemyNumbers)) {
-                return new animalAndEnemy(null, enemies[choice - (animalNumbers) - 1]);
+            else {
+                return new animalAndEnemy(null, selectEnemies.get(choice - (selectAnimals.size()) - 1));
             }
         }
     }
@@ -230,6 +243,7 @@ public class Battle {
                 target.a.gainBlock(value);
             }
         }
+        System.out.println();
         return true;
     }
     public boolean everythingAboutSpecial(Animal a) {
@@ -348,7 +362,6 @@ public class Battle {
         for (int i = 0; i < enemies.length; i++) {
             if (enemies[i] != null && !enemies[i].isKnockedOut()) {
                 String enemyBlock = (enemies[i].getBlock() > 0) ? "[Block: " + enemies[i].getBlock() + "] " : "";
-                int blockPad = 28 - (enemyBlock.length());
                 System.out.print(PINK);
                 System.out.printf("%-28s", enemyBlock);
                 System.out.print(RESET);
@@ -397,6 +410,9 @@ public class Battle {
     }
     public void playerPhase() {
         boolean[] hasActed = new boolean[party.length];
+        if (areEnemiesDefeated()) {
+            return;
+        }
         for (int i = 0; i < party.length; i++) {
             if (party[i] == null || party[i].isKnockedOut()) {
                 continue;
@@ -415,8 +431,10 @@ public class Battle {
                 }
                 individualAnimalTurn(selected);
                 hasActed[choice - 1] = true;
+                if (areEnemiesDefeated()) {
+                    return;
+                }
                 break;
-
             }
         }
     }
@@ -477,31 +495,34 @@ public class Battle {
     }
     
     public void run() {
-        while (!areEnemiesDefeated() && !isPartyDefeated()) { //both either returns true or false
+        while (!areEnemiesDefeated() && !isPartyDefeated()) {
             chooseAllIntents();
             showBattleState();
             playerPhase();
-            if (areEnemiesDefeated()) {
-                break;
-            }
             System.out.println("");
             enemyPhase();
             System.out.println("");
-            System.out.print("Press enter to continue...");
-            scan.nextLine();
+            if (areEnemiesDefeated()){
+                win();
+                break;
+            } else {
+                System.out.println("Press enter to continue...");
+                scan.nextLine();
+            }
             endRound();
         }
         if (isPartyDefeated()) {
             System.out.println(" ");
             System.out.println("Tragic death. Better luck in another timeline...");
             System.out.println(" ");
-            Story.enterCont();
-            Story.badending1();
+            MenuStory.enterCont();
+            MenuStory.badending1();
         }
-        else {
-            System.out.println(" ");
-            System.out.println("You win??? YOU WIN!!!!! :) ");
-        }
+    }
+    public void win(){
+        System.out.println("You win??? YOU WIN!!!!! :) ");
+        System.out.print("Press enter to continue...");
+        scan.nextLine();
     }
     public Animal[] getParty() {
         return party;
