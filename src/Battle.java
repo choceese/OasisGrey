@@ -105,6 +105,7 @@ public class Battle {
     }
     public Enemy chooseEnemyTarget() {
         boolean hasLivingEnemy = false;
+        List<Enemy> selectEnemies = new ArrayList<>();
         for (Enemy enemy : enemies) {
             if (enemy != null && !enemy.isKnockedOut()) {
                 hasLivingEnemy = true;
@@ -122,14 +123,15 @@ public class Battle {
                 System.out.println((i + 1) + ") " + GREY + enemies[i].getName() + RESET
                     + PURPLE + " (" + enemies[i].getHP() + "/" + enemies[i].getMaxHp() + ")" + RESET
                     + CYAN + intentText + RESET);
+                selectEnemies.add(enemies[i]);
             }
         }
         System.out.println("Choose target (number).");
         while (true) {
-            int choice = readNumber(enemies.length);
-            if (enemies[choice - 1] != null && !enemies[choice - 1].isKnockedOut()) {
+            int choice = readNumber(selectEnemies.size());
+            if (selectEnemies.get(choice - 1) != null && !selectEnemies.get(choice - 1).isKnockedOut()) {
                 clearScreen();
-                return enemies[choice - 1];
+                return selectEnemies.get(choice - 1);
             } else {
                 System.out.println("That target is already defeated. Choose another.");
             }
@@ -179,6 +181,10 @@ public class Battle {
                 selectEnemies.add(e);
                 i++;
             }
+        }
+        if (i == 0) {
+            System.out.println("No valid targets available.");
+            return new animalAndEnemy(null, null);
         }
         while (true) {
             System.out.print("Choose target (number): ");
@@ -474,7 +480,7 @@ public class Battle {
                 + " and gains " + intent.value + " Block");
 
         } 
-        else if (intent.type.equals("MARK")) {
+        else if (intent.type.equals("DEBUFF")) {
             Animal target = pickTargetAnimal();
             if (target != null) {
                 target.mark(intent.value);
@@ -499,6 +505,10 @@ public class Battle {
             chooseAllIntents();
             showBattleState();
             playerPhase();
+            if (areEnemiesDefeated()){
+                win();
+                break;
+            }
             System.out.println("");
             enemyPhase();
             System.out.println("");
