@@ -221,11 +221,19 @@ public class Battle {
         int value = a.getBasic();
         if (a.getLabel().equals("sheep")) {
             Enemy e = chooseEnemyTarget();
+            if (e == null) {
+                System.out.println("No enemies in sight.");
+                return false;
+            }
             e.takeDamage(value);
         }
         else if (a.getLabel().equals("owl")) {
             animalAndEnemy target = chooseEitherTarget();
             if (target.a == null) {
+                if (target.e == null){
+                    System.out.println("No enemies in sight.");
+                    return false;
+                }
                 target.e.takeDamage(value);
             }
             else {
@@ -237,6 +245,17 @@ public class Battle {
             }
         }
         else if (a.getLabel().equals("lizard")) {
+            boolean hasEnemy = false;
+            for (Enemy e : enemies) {
+                if (e != null && !e.isKnockedOut()) {
+                    hasEnemy = true;
+                    break;
+                }
+            }
+            if (hasEnemy == false) {
+                System.out.println("No enemies in sight.");
+                return false;
+            }
             for (Enemy e : enemies) {
                 if (e != null && !e.isKnockedOut()) {
                     e.takeDamage(value);
@@ -246,6 +265,10 @@ public class Battle {
         else if (a.getLabel().equals("tortoise")) {
             animalAndEnemy target = chooseEitherTarget();
             if (target.a == null) {
+                if (target.e==null){
+                    System.out.println("No enemies in sight.");
+                    return false;
+                }
                 target.e.takeDamage(value);
             }
             else {
@@ -264,6 +287,10 @@ public class Battle {
                     return false;
                 }
                 Enemy e = chooseEnemyTarget();
+                if (e == null){
+                    System.out.println("No enemies in sight.");
+                    return false;
+                }
                 if (e.getHP() == e.getMaxHp()) {
                     e.takeDamage(value);
                     mizu.takeEvaporate(3);
@@ -289,13 +316,13 @@ public class Battle {
                 }
             }
             else if (a.getLabel().equals("pupfish")) {
-                int emyCounter = 0;
-                for (Enemy emy : enemies) {
-                    if (emy != null && !emy.isKnockedOut()) {
-                        emyCounter++;
+                int eCounter = 0;
+                for (Enemy e : enemies) {
+                    if (e != null && !e.isKnockedOut()) {
+                        eCounter++;
                     }
                 }
-                if (emyCounter < 3) {
+                if (eCounter < 3) {
                     System.out.println("Special failed: need at least 3 active enemies.");
                     return false;
                 }
@@ -303,9 +330,20 @@ public class Battle {
                     System.out.println("Special failed: not enough Water (needs 3).");
                     return false;
                 }
-                for (Enemy emy : enemies) {
-                    if (emy != null && !emy.isKnockedOut()) {
-                        emy.takeDamage(value);
+                boolean hasEnemy = false;
+                for (Enemy e : enemies) {
+                    if (e != null && !e.isKnockedOut()) {
+                        hasEnemy = true;
+                        break;
+                    }
+                }
+                if (hasEnemy == false) {
+                    System.out.println("No enemies in sight.");
+                    return false;
+                }
+                for (Enemy e : enemies) {
+                    if (e != null && !e.isKnockedOut()) {
+                        e.takeDamage(value);
                     }
                 }
                 mizu.takeEvaporate(3);
@@ -317,6 +355,10 @@ public class Battle {
                     return false;
                 }
                 Enemy e = chooseEnemyTarget();
+                if (e == null){
+                    System.out.println("No enemies in sight.");
+                    return false;
+                }
                 String actionLabel = e.getCurrentIntent().type;
                 if (!actionLabel.equals("ATTACK")) {
                     e.takeDamage(value);
@@ -356,15 +398,15 @@ public class Battle {
         for (int i = 0; i < enemies.length; i++) {
             if (enemies[i] != null && enemies[i].isKnockedOut()) {
                 String dead = "(dead)";
-                System.out.printf("%-28s", dead);
+                System.out.printf("%-32s", dead);
             }
             if (enemies[i] != null && !enemies[i].isKnockedOut()) {
                 String enemyName = enemies[i].getName();
                 String enemyHP = " (" + enemies[i].getHP() + "/" + enemies[i].getMaxHp() + ")";
-                int statsPad = 28 - (enemyName.length() + enemyHP.length());
+                int statsPad = 32 - (enemyName.length() + enemyHP.length());
                 System.out.print(GREY + enemyName + RESET + PURPLE + enemyHP + RESET + " ".repeat(Math.max(0, statsPad)));
             }
-            barLength += 28;
+            barLength += 32;
         }
         
         System.out.println(" ");
@@ -372,21 +414,21 @@ public class Battle {
             if (enemies[i] != null && !enemies[i].isKnockedOut()) {
                 String enemyBlock = (enemies[i].getBlock() > 0) ? "[Block: " + enemies[i].getBlock() + "] " : "";
                 System.out.print(PINK);
-                System.out.printf("%-28s", enemyBlock);
+                System.out.printf("%-32s", enemyBlock);
                 System.out.print(RESET);
             } else {
-                System.out.printf("%-28s", " ");
+                System.out.printf("%-32s", " ");
             }
         }
         System.out.println(" ");
         for (int i = 0; i < enemies.length; i++) {
             if (enemies[i] != null && enemies[i].isKnockedOut()) {
-                System.out.printf("%-28s", " ");
+                System.out.printf("%-32s", " ");
             }
             if (enemies[i] != null && !enemies[i].isKnockedOut()) {
                 Intent intent = enemies[i].getCurrentIntent();
                 String declaration = "[Is planning to " + intent.type + "]";
-                System.out.printf("%-28s", declaration);
+                System.out.printf("%-32s", declaration);
             }
         }
         System.out.println(" ");
