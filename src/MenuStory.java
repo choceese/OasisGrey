@@ -165,7 +165,7 @@ public class MenuStory {
         passage(Intro3());
         System.out.println();
     }
-    public static final String[] BadEnd1 = {
+    public static final String[] BadEnd = {
         "Alas, the "+CORAL+"last hope of "+GOLD+"the desert"+RESET+" has fallen in battle, and now, none shall be able to halt the \nconstruction "+
         "of the Data Center.",
 
@@ -178,9 +178,26 @@ public class MenuStory {
         "the Spirit of the Springs, eventually accepted your fate and perished in silence. Now, \nthe "+GOLD+"desert"+RESET+" has become a "+
         "lifeless graveyard, transformed into a "+GREY+"grey oasis of steel."+RESET
     };
-    public static void badending1() {
-        passage(BadEnd1);
+    public static void badending() {
+        passage(BadEnd);
     }
+    // public static final String[] BadEnd2 = {
+    //     "Despite your efforts, you were unfortunately too late to halt the Data Center's construction. " +
+    //     "With its completion, \nthe humans successfully gave birth to "+GREY+"the most intelligent creature the world will ever "+
+    //     "see"+RESET+", and in "+GREY+"its"+RESET+" wake, \nthe "+GREY+"artificial intelligence "+RESET+"brought forth the total drainage of the "+
+    //     CYAN+"waters"+RESET+" and the clearance of the \nentire "+GOLD+"desert"+RESET+", so no "+CORAL+"wildlife"+RESET+" could interfere with "+
+    //     GREY+"its"+RESET+" operations.",
+
+    //     "The "+CORAL+"animals"+RESET+" no longer have your blessing, as you have become severely weakened, and none shall be able to \nhalt the "+
+    //     GREY+"artificial intelligence\u2019s"+RESET+" deadly protocols.",
+
+    //     "One by one, the flora and "+CORAL+"fauna"+RESET+" of the "+GOLD+"desert"+RESET+" perished in the tides of sand. Engulfed in sorrow and \nguilt, you, "+
+    //     "the Spirit of the Springs, eventually accepted your fate and perished in silence. Now, \nthe "+GOLD+"desert"+RESET+" has become a "+
+    //     "lifeless graveyard, transformed into a "+GREY+"grey oasis of steel."+RESET
+    // };
+    // public static void badending2() {
+    //     passage(BadEnd2);
+    // }
     public static String[] TrueEnd() {
         return new String[] {
             "\nWith the destruction of the " + GREY + "Data Center's artificial intelligence" + RESET + " and integral components, " +
@@ -215,8 +232,8 @@ public class MenuStory {
 
             case "CAMP_MID_CLEAR":
                 passage(new String[] {
-                    "\nScrap metal scatters across the sand as another outpost goes dark. The towering silhouette of the " +
-                    GREY + "Data Center" + RESET + " looms closer on the horizon, drawing the last reserves of " + CYAN + "water" + RESET + " toward its core."
+                    "\nScrap metal scatters across the sand as another outpost goes dark. The towering silhouette\n of the " +
+                    GREY + "Data Center" + RESET + " looms closer on the horizon, drawing the last reserves of " + CYAN + "water" + RESET + " \ntoward its core."
                 });
                 break;
 
@@ -259,12 +276,22 @@ public class MenuStory {
 
             // 4. ENDING SELECTOR
             case "BAD_END":
-                badending1();
+                badending();
+                titleText();
+                mainMenu();
+                break;
+
+            case "BAD_END100":
+                // badending2();
+                titleText();
+                mainMenu();
                 break;
 
             case "TRUE_END":
                 trueEnding();
+                titleText();
                 mainMenu();
+                break;
 
             default:
                 break;

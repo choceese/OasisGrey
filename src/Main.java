@@ -38,6 +38,13 @@ public class Main {
         };
         return new Enemy("V-Siphon", 35, vSiphonOptions, false);
     }
+    private static Enemy createFinalBoss(){
+        Intent[] FinalBossOptions = {
+            new Intent("Heat Blow", "STEAL WATER", 8, 60),
+            new Intent("Cooling", "HEAL", 10, 40)
+        };
+        return new Enemy("The Supreme AI", 70, FinalBossOptions, false);
+    }
     public static void main(String[] args) {
         Animal sheep = new Animal("sheep", "Desert Bighorn Sheep", 37, 37, 7, 21);
         Animal sheepB = new Animal("sheep", "Desert Bighorn Sheep", 37, 37, 7, 21);
@@ -100,7 +107,7 @@ public class Main {
                 }
             } else if ("FINAL BOSS".equals(current.nodeType)) {
                 MenuStory.showStory("APPROACH_BOSS");
-                Enemy[] bossGang = new Enemy[] {createvSiphon(), createTrencher()};
+                Enemy[] bossGang = new Enemy[] {createvSiphon(), createFinalBoss(), createTrencher()};
                 Battle bossBattle = new Battle(party, bossGang, mizu, scan);
                 bossBattle.run();
                 if (!bossBattle.isPartyDefeated()) {

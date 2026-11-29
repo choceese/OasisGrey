@@ -60,9 +60,10 @@ public class Map{
         }
 
         public void printMap() {
-            System.out.println("\n==================== DESERT PATH MAP ====================");
+            System.out.println("\n===================== DESERT PATH MAP =====================");
             System.out.println("Route: (0) START -> (1) CAMP -> [(2) OASIS / (3) CAMP / (4) CAMP]");
-            System.out.println("       -> {(2) OASIS: (5) CAMP | (3)/(4) CAMP: (6) CAMP} -> (7) FINAL BOSS");
+            System.out.println("-> {(2) OASIS: (5) CAMP | (3)/(4) CAMP: (6) CAMP}");
+            System.out.println("-> (7) FINAL BOSS");
             System.out.println("-----------------------------------------------------------");
             for (Node n : nodes) {
                 System.out.printf("(%d) [%-10s] - %s%n", n.id, n.nodeType, getNodeStatus(n));
