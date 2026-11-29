@@ -74,9 +74,10 @@ public class Map{
         if (currentNode.nextIds.length == 0) {
             return null;
         }
-
-        while (true) {
-            printMap();
+        
+        MenuStory.clearScreen();
+        printMap();
+        while (true) { 
             System.out.print("Choose next node ID: ");
 
             if (!scan.hasNextInt()) {
