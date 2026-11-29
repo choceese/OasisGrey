@@ -9,6 +9,7 @@ public class Battle {
     private Water mizu;
     private int water;
     private int turnCounter = 1;
+    private boolean[] hasActed;
     public static final String CYAN= "\u001B[38;5;117m";
     public static final String RESET = "\u001B[0m";
     public static final String GOLD = "\u001B[38;5;222m";
@@ -192,6 +193,7 @@ public class Battle {
         while (true) {
             System.out.print("Choose target (number): ");
             int choice = readNumber(i);
+            clearScreen();
             if (choice > 0 && choice <= selectAnimals.size()) {
                 return new animalAndEnemy(selectAnimals.get(choice - 1), null);
             }
@@ -383,9 +385,10 @@ public class Battle {
         for (int i = 0; i < party.length; i++) {
             if (party[i] != null && !party[i].isKnockedOut()) {
                 String animalBlock = (party[i].getBlock() > 0) ? " [Block: " + party[i].getBlock() + "]" : "";
+                String animalActed = (hasActed != null && hasActed[i]) ? "[Has Acted] " : "";
                 System.out.println((i + 1) + ") " + ORANGE + party[i].getName() + RESET
                 + CORAL + " (" + party[i].getHP() + "/" + party[i].getMaxHp() + ")" + RESET
-                + GOLD + animalBlock + RESET);
+                + GOLD + animalBlock + RESET + animalActed);
             }
         }
     }
@@ -459,8 +462,9 @@ public class Battle {
         }
         } while (checkWhileExecuteSuper == false && checkWhileExecuteBasic == false);
     }
+
     public void playerPhase() {
-        boolean[] hasActed = new boolean[party.length];
+        hasActed = new boolean[party.length];
         if (areEnemiesDefeated()) {
             return;
         }
@@ -563,6 +567,7 @@ public class Battle {
             } else {
                 System.out.println("Press enter to continue...");
                 scan.nextLine();
+                clearScreen();
             }
             endRound();
         }
