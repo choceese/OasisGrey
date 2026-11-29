@@ -2,6 +2,42 @@
 import java.util.Scanner;
 public class Main {
     
+    private static Enemy createSurveyDrone() {
+        Intent[] surveyDroneOptions = {
+            new Intent("Mark", "DEBUFF", 3, 30),
+            new Intent("Ping", "ATTACK", 4, 70)
+        };
+        return new Enemy("Survey Drone", 12, surveyDroneOptions, false);
+    }
+    private static Enemy createStakeBot() {
+        Intent[] stakeBotOptions = {
+            new Intent("Stake Strike", "ATTACK", 5, 55),
+            new Intent("Protect", "BLOCK", 5, 45)
+        };
+        return new Enemy("Stake Bot", 16, stakeBotOptions, false);
+    }
+    private static Enemy createTrencher(){
+        Intent[] trencherOptions = {
+            new Intent("Wind-up", "CHARGE", 0, 0),
+            new Intent("Wind-up", "CHARGE", 0, 0),
+            new Intent("Tectonic Slam", "ATTACK", 20, 0)
+        };
+        return new Enemy("The Threncher", 22, trencherOptions, true);
+    }
+    private static Enemy createDroneAid(){
+        Intent[] droneAidOptions = {
+            new Intent("Emergency Repair", "HEAL", 6, 50),
+            new Intent("Fly", "BLOCK", 4, 50)
+        };
+        return new Enemy("Drone Aid", 8, droneAidOptions, false);
+    }
+    private static Enemy createvSiphon(){
+        Intent[] vSiphonOptions = {
+            new Intent("Heat Blow", "STEAL WATER", 6, 60),
+            new Intent("Cooling", "HEAL", 10, 40)
+        };
+        return new Enemy("V-Siphon", 35, vSiphonOptions, false);
+    }
     public static void main(String[] args) {
         Animal sheep = new Animal("sheep", "Desert Bighorn Sheep", 37, 37, 7, 21);
         Animal sheepB = new Animal("sheep", "Desert Bighorn Sheep", 37, 37, 7, 21);
@@ -17,49 +53,57 @@ public class Main {
         } */
         Scanner scan = new Scanner(System.in);
         Animal[] party = {lizard, owl, sheep};
-        Intent[] surveyDroneOptions = {
-            new Intent("Mark", "DEBUFF", 3, 30),
-            new Intent("Ping", "ATTACK", 4, 70)
-        };
-        Enemy surveyDrone = new Enemy("Survey Drone", 12, surveyDroneOptions, false);
-
-        Intent[] stakeBotAOptions = {
-            new Intent("Stake Strike", "ATTACK", 5, 55),
-            new Intent("Protect", "BLOCK", 5, 45)
-        };
-        Enemy stakeBotA = new Enemy("Stake Bot A", 16, stakeBotAOptions, false);
-
-        Intent[] stakeBotBOptions = {
-            new Intent("Stake Strike", "ATTACK", 5, 55),
-            new Intent("Protect", "BLOCK", 5, 45)
-        };
-        Enemy stakeBotB = new Enemy("Stake Bot B", 16, stakeBotBOptions, false);
-
-        Intent[] trencherOptions = {
-            new Intent("Wind-up", "CHARGE", 0, 0),
-            new Intent("Wind-up", "CHARGE", 0, 0),
-            new Intent("Tectonic Slam", "ATTACK", 20, 0)
-        };
-        Enemy trencher = new Enemy("The Threncher", 22, trencherOptions, true);
-
-        Intent[] droneAidOptions = {
-            new Intent("Emergency Repair", "HEAL", 6, 50),
-            new Intent("Fly", "BLOCK", 4, 50)
-        };
-        Enemy droneAid = new Enemy("Drone Aid", 8, droneAidOptions, false);
-
-        Intent[] vSiphonOptions = {
-            new Intent("Heat Blow", "STEAL WATER", 6, 60),
-            new Intent("Cooling", "HEAL", 10, 40)
-        };
-        Enemy vSiphon = new Enemy("V-Siphon", 35, vSiphonOptions, false);
-
-        Enemy[] gang = {stakeBotA, trencher, droneAid, surveyDrone, vSiphon};
+    
+        // Enemy[] gang = {stakeBotA, trencher, droneAid, surveyDrone, vSiphon};
 
         Water mizu = new Water(30);
-        // Story.intro();
-        Battle battle = new Battle(party, gang, mizu, scan);
-        battle.run();
+        MenuStory.titleText();
+        boolean startGame = MenuStory.mainMenu();
+        if (!startGame) {
+            return; 
+        }
+        Map mainMap = new Map(scan);
+        while (true) {
+            Map.Node current = mainMap.chooseNextNode();
+            if (current == null) {
+                break;
+            }
+
+            if ("OASIS".equals(current.nodeType)) {
+                System.out.println("\nYou rest at the Oasis and recover your strength...");
+                for (Animal a : party) {
+                    if (a != null && !a.isKnockedOut()) {
+                        a.heal(10);
+                    }
+                }
+                MenuStory.enterCont();
+            } else if ("CAMP".equals(current.nodeType)) {
+                Enemy[] campEnemies;
+                if (current.id == 1) {
+                    campEnemies = new Enemy[] {createStakeBot(), createSurveyDrone()};
+                } else if (current.id == 3 || current.id == 4) {
+                    campEnemies = new Enemy[] {createStakeBot(), createTrencher()};
+                } else {
+                    campEnemies = new Enemy[] {createTrencher(), createDroneAid()};
+                }
+
+                Battle battle = new Battle(party, campEnemies, mizu, scan);
+                battle.run();
+
+                if (battle.isPartyDefeated()) {
+                    return;
+                }
+            } else if ("FINAL BOSS".equals(current.nodeType)) {
+                Enemy[] bossGang = new Enemy[] {createvSiphon(), createTrencher()};
+                Battle bossBattle = new Battle(party, bossGang, mizu, scan);
+                bossBattle.run();
+                break;
+            }
+        }
+    }
+
+        // Battle battle = new Battle(party, gang, mizu, scan);
+        // battle.run();
         /*
         for (Enemy enemy : enemies) {
             enemy.chooseIntent();
@@ -92,4 +136,4 @@ public class Main {
         
         
     }
-}
+
