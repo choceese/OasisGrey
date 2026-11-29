@@ -13,6 +13,9 @@ public class Water {
             waterHp = 0;
         }
     }
+    public void restoreWater(int restore){
+        waterHp += restore;
+    }
     public int getWater() {
         return waterHp;
     }

@@ -83,6 +83,7 @@ public class Main {
                         a.heal(10);
                     }
                 }
+                mizu.restoreWater(30);
                 MenuStory.enterCont();
             } else if ("CAMP".equals(current.nodeType)) {
                 Enemy[] campEnemies;
