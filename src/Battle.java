@@ -118,13 +118,16 @@ public class Battle {
         System.out.println(" ");
         for (int i = 0; i < enemies.length; i++) {
             if (enemies[i] != null && !enemies[i].isKnockedOut()) {
+                selectEnemies.add(enemies[i]);
                 Intent intent = enemies[i].getCurrentIntent();
                 String intentText = (intent != null) ? " [" + intent.type + "]" : "";
-                System.out.println((i + 1) + ") " + GREY + enemies[i].getName() + RESET
-                    + PURPLE + " (" + enemies[i].getHP() + "/" + enemies[i].getMaxHp() + ")" + RESET
-                    + CYAN + intentText + RESET);
-                selectEnemies.add(enemies[i]);
+                System.out.println(selectEnemies.size() + ") " + GREY + enemies[i].getName() + RESET
+                + PURPLE + " (" + enemies[i].getHP() + "/" + enemies[i].getMaxHp() + ")" + RESET
+                + CYAN + intentText + RESET);
             }
+        }
+        if (selectEnemies.isEmpty()) {
+            return null;
         }
         System.out.println("Choose target (number).");
         while (true) {
@@ -526,7 +529,7 @@ public class Battle {
             System.out.println("Tragic death. Better luck in another timeline...");
             System.out.println(" ");
             MenuStory.enterCont();
-            MenuStory.badending1();
+            MenuStory.showStory("BAD_END");
         }
     }
     public void win(){

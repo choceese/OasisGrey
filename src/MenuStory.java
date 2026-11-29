@@ -147,7 +147,7 @@ public class MenuStory {
             "Now go forth, "+usernamecolor+", and fight for the future of the "+GOLD+"sands!"+RESET
         };
     };
-    public static void passageIntro(String[] passage) {
+    public static void passage(String[] passage) {
         clearScreen();
         for (int i = 0; i < passage.length; i++) {
             System.out.println(passage[i]);
@@ -158,11 +158,11 @@ public class MenuStory {
         enterCont();
     }
     public void intro() {
-        passageIntro(Intro1());
+        passage(Intro1());
         System.out.println();
-        passageIntro(Intro2());
+        passage(Intro2());
         System.out.println();
-        passageIntro(Intro3());
+        passage(Intro3());
         System.out.println();
     }
     public static final String[] BadEnd1 = {
@@ -178,17 +178,104 @@ public class MenuStory {
         "the Spirit of the Springs, eventually accepted your fate and perished in silence. Now, \nthe "+GOLD+"desert"+RESET+" has become a "+
         "lifeless graveyard, transformed into a "+GREY+"grey oasis of steel."+RESET
     };
-    public static void passageBadEnd1(String[] passage) {
-        clearScreen();
-        for (int i = 0; i < passage.length; i++) {
-            System.out.println(passage[i]);
-            if (i < passage.length - 1) {
-                delay();
-            }
-        }
-        enterCont();
-    }
     public static void badending1() {
-        passageIntro(BadEnd1);
+        passage(BadEnd1);
+    }
+    public static String[] TrueEnd() {
+        return new String[] {
+            "\nWith the destruction of the " + GREY + "Data Center's artificial intelligence" + RESET + " and integral components, " +
+            "\nthe facility can no longer resume its construction. With the help of the " + CORAL + "animals" + RESET + " you have gathered, " +
+            "\nyou managed to release and restore the " + CYAN + "waters" + RESET + " that had been drained to fuel the facility.",
+
+            "Slowly, the " + CYAN + "waters" + RESET + " return, bringing elation and relief to the flora and " + CORAL + "fauna" + RESET + " of the " + GOLD + "golden sands" + RESET + ". " +
+            "\nCheers of joy and songs of worship eventually echo throughout the " + GOLD + "desert" + RESET + ", as thanks to you and " +
+            "\nyour " + CORAL + "allies'" + RESET + " efforts, their thirst may finally be quenched, and life shall bloom once more in the " +
+            "\nonce-barren land. At long last, you may finally put your heart at ease.",
+
+            "Thank you for playing " + GREY + "Grey" + CYAN + " Oasis" + RESET + ", " + usernamecolor + "." +
+            "\nUntil we meet again!"
+        };
+    }
+    public static void trueEnding() {
+        passage(TrueEnd());
+    }
+    public static void showStory(String key) {
+        switch (key) {
+            case "INTRO":
+                new MenuStory().intro();
+                break;
+
+            // 1. BETWEEN CAMPS
+            case "CAMP_1_CLEAR":
+                passage(new String[] {
+                    "\nThe scouting machines fall silent beneath the shifting dunes. Ahead, the " + GOLD + "desert" + RESET + " path splits." +
+                    "\nYou sense a faint glimmer of pure " + CYAN + "water" + RESET + " to the west, while heavier machinery rumbles along \nthe eastern ridges."
+                });
+                break;
+
+            case "CAMP_MID_CLEAR":
+                passage(new String[] {
+                    "\nScrap metal scatters across the sand as another outpost goes dark. The towering silhouette of the " +
+                    GREY + "Data Center" + RESET + " looms closer on the horizon, drawing the last reserves of " + CYAN + "water" + RESET + " toward its core."
+                });
+                break;
+
+            // 2. MILESTONES
+            case "OASIS_REACHED":
+                passage(new String[] {
+                    "\nYou arrive at a hidden " + CYAN + "Oasis" + RESET + " untouched by steel. Cool spring " + CYAN + "water" + RESET + " wells up from the earth, " +
+                    "\nmending the wounds of your faithful " + CORAL + "companions" + RESET + " before the final push."
+                });
+                break;
+
+            case "APPROACH_BOSS":
+                passage(new String[] {
+                    "\nThe air grows scorching hot and thick with static. Before you stands the main intake spire of the " +
+                    GREY + "Data Center" + RESET + ", \nguarded by its heaviest excavators and siphons. Everything ends here, " + usernamecolor + "."
+                });
+                break;
+
+            // 3. ANIMAL JOIN
+            case "JOIN_TORTOISE":
+                passage(new String[] {
+                    "\nEmerging from beneath a sandstone ledge, a " + CORAL + "Mojave Desert Tortoise" + RESET + " steps forward, answering your call " +
+                    "\nto shield the " + GOLD + "desert's" + RESET + " remaining springs."
+                });
+                break;
+
+            case "JOIN_PUPFISH":
+                passage(new String[] {
+                    "\nIn a shallow desert pool, a shimmering " + CORAL + "Desert Pupfish" + RESET + " leaps through the ripples, lending its spirit " +
+                    "\nto defend the " + CYAN + "waters" + RESET + " that sustain its kind."
+                });
+                break;
+
+            case "JOIN_SQUIRREL":
+                passage(new String[] {
+                    "\nDarting swiftly across the dunes, a " + CORAL + "Mojave Ground Squirrel" + RESET + " answers your blessing, ready to " +
+                    "\noutmaneuver the invading machines."
+                });
+                break;
+
+            // 4. ENDING SELECTOR
+            case "BAD_END":
+                badending1();
+                break;
+
+            case "TRUE_END":
+                trueEnding();
+                mainMenu();
+
+            default:
+                break;
+        }
+    }
+
+    public static void playEnding(boolean isVictory) {
+        if (isVictory == false) {
+            showStory("BAD_END");
+        } else {
+            showStory("TRUE_END");
+        }
     }
 }

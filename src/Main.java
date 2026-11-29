@@ -22,7 +22,7 @@ public class Main {
             new Intent("Wind-up", "CHARGE", 0, 0),
             new Intent("Tectonic Slam", "ATTACK", 20, 0)
         };
-        return new Enemy("The Threncher", 22, trencherOptions, true);
+        return new Enemy("The Trencher", 22, trencherOptions, true);
     }
     private static Enemy createDroneAid(){
         Intent[] droneAidOptions = {
@@ -70,7 +70,7 @@ public class Main {
             }
 
             if ("OASIS".equals(current.nodeType)) {
-                System.out.println("\nYou rest at the Oasis and recover your strength...");
+                MenuStory.showStory("OASIS_REACHED");
                 for (Animal a : party) {
                     if (a != null && !a.isKnockedOut()) {
                         a.heal(10);
@@ -93,10 +93,19 @@ public class Main {
                 if (battle.isPartyDefeated()) {
                     return;
                 }
+                if (current.id == 1) {
+                    MenuStory.showStory("CAMP_1_CLEAR");
+                } else if (current.id == 3 || current.id == 4){
+                    MenuStory.showStory("CAMP_MID_CLEAR");
+                }
             } else if ("FINAL BOSS".equals(current.nodeType)) {
+                MenuStory.showStory("APPROACH_BOSS");
                 Enemy[] bossGang = new Enemy[] {createvSiphon(), createTrencher()};
                 Battle bossBattle = new Battle(party, bossGang, mizu, scan);
                 bossBattle.run();
+                if (!bossBattle.isPartyDefeated()) {
+                    MenuStory.playEnding(true);
+                }
                 break;
             }
         }
