@@ -71,45 +71,45 @@ public class Map{
             System.out.println("===========================================================");
         }
         public Node chooseNextNode() {
-        if (currentNode.nextIds.length == 0) {
-            return null;
-        }
-        
-        MenuStory.clearScreen();
-        printMap();
-        while (true) { 
-            System.out.print("Choose next node ID: ");
+            if (currentNode.nextIds.length == 0) {
+                return null;
+            }
+            
+            MenuStory.clearScreen();
+            printMap();
+            while (true) { 
+                System.out.print("Choose next node ID: ");
 
-            if (!scan.hasNextInt()) {
+                if (!scan.hasNextInt()) {
+                    scan.nextLine();
+                    System.out.println("Invalid input. Please enter a number.");
+                    continue;
+                }
+
+                int choice = scan.nextInt();
                 scan.nextLine();
-                System.out.println("Invalid input. Please enter a number.");
-                continue;
+
+                Node target = findNode(choice);
+                if (target == null) {
+                    System.out.println("Node ID does not exist.");
+                    continue;
+                }
+
+                if (target.visited) {
+                    System.out.println("This node is already Done.");
+                    continue;
+                }
+
+                if (!accessibleNode(choice)) {
+                    System.out.println("Node (" + target.id + ") is Locked from your current position.");
+                    continue;
+                }
+
+                target.visited = true;
+                currentNode = target;
+                return currentNode;
             }
-
-            int choice = scan.nextInt();
-            scan.nextLine();
-
-            Node target = findNode(choice);
-            if (target == null) {
-                System.out.println("Node ID does not exist.");
-                continue;
-            }
-
-            if (target.visited) {
-                System.out.println("This node is already Done.");
-                continue;
-            }
-
-            if (!accessibleNode(choice)) {
-                System.out.println("Node (" + target.id + ") is Locked from your current position.");
-                continue;
-            }
-
-            target.visited = true;
-            currentNode = target;
-            return currentNode;
         }
-    }
 
     public Node getCurrentNode() {
         return currentNode;

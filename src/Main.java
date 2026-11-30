@@ -14,7 +14,7 @@ public class Main {
             new Intent("Stake Strike", "ATTACK", 5, 55),
             new Intent("Protect", "BLOCK", 5, 45)
         };
-        return new Enemy("Stake Bot", 16, stakeBotOptions, false);
+        return new Enemy("Stake Bot", 12, stakeBotOptions, false);
     }
     private static Enemy createTrencher(){
         Intent[] trencherOptions = {
@@ -45,6 +45,16 @@ public class Main {
         };
         return new Enemy("The Supreme AI", 70, FinalBossOptions, false);
     }
+
+    private static boolean addToParty(Animal[] party, Animal newcomer) {
+    for (int i = 0; i < party.length; i++) {
+        if (party[i] == null) {
+            party[i] = newcomer;
+            return true;
+        }
+    }
+    return false;
+}
     public static void main(String[] args) {
         Animal sheep = new Animal("sheep", "Desert Bighorn Sheep", 37, 37, 7, 21);
         Animal sheepB = new Animal("sheep", "Desert Bighorn Sheep", 37, 37, 7, 21);
@@ -59,7 +69,8 @@ public class Main {
             overview.describe();
         } */
         Scanner scan = new Scanner(System.in);
-        Animal[] party = {lizard, owl, sheep};
+        Animal[] party = new Animal[6];
+        party[0] = lizard;
     
         // Enemy[] gang = {stakeBotA, trencher, droneAid, surveyDrone, vSiphon};
 
@@ -83,8 +94,10 @@ public class Main {
                         a.heal(10);
                     }
                 }
-                mizu.restoreWater(30);
+                mizu.restoreWater();
                 MenuStory.enterCont();
+                addToParty(party, sheep);
+                MenuStory.showStory("JOIN_SHEEP");
             } else if ("CAMP".equals(current.nodeType)) {
                 Enemy[] campEnemies;
                 if (current.id == 1) {
@@ -102,8 +115,12 @@ public class Main {
                     return;
                 }
                 if (current.id == 1) {
+                    addToParty(party, owl);
+                    MenuStory.showStory("JOIN_OWL");
                     MenuStory.showStory("CAMP_1_CLEAR");
                 } else if (current.id == 3 || current.id == 4){
+                    addToParty(party, sheep);
+                    MenuStory.showStory("JOIN_SHEEP");
                     MenuStory.showStory("CAMP_MID_CLEAR");
                 }
             } else if ("FINAL BOSS".equals(current.nodeType)) {

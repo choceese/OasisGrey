@@ -13,8 +13,8 @@ public class Water {
             waterHp = 0;
         }
     }
-    public void restoreWater(int restore){
-        waterHp += restore;
+    public void restoreWater(){
+        waterHp += (waterMaxHp-waterHp);
     }
     public int getWater() {
         return waterHp;

@@ -96,7 +96,7 @@ public class MenuStory {
                 System.out.println();
                 usernamecolor = CYAN2 + username + RESET;
                 System.out.println();
-                // new MenuStory().intro();
+                showStory("INTRO");
                 return true;
             }
         }
@@ -253,6 +253,21 @@ public class MenuStory {
                 break;
 
             // 3. ANIMAL JOIN
+            case "JOIN_OWL":
+                passage(new String[] {
+                    "\nFrom a burrow half-buried beneath the scrap, a " + CORAL + "Burrowing Owl" + RESET + " peers out, its eyes still wide from the " +
+                    "\nblinding lights of the scouting machines. Hearing your call, it steps into the open and lends its watchful " +
+                    "\neyes to guard the " + GOLD + "desert's" + RESET + " remaining " + CORAL + "wildlife" + RESET + "."
+                });
+                break;
+
+            case "JOIN_SHEEP":
+                passage(new String[] {
+                    "\nFrom a rocky ridge overlooking the " + GOLD + "desert" + RESET + ", a " + CORAL + "Desert Bighorn Sheep" + RESET + " lowers its mighty horns " +
+                    "\nand descends to meet you, ready to charge at the machines that have claimed its mountain " + CYAN + "springs" + RESET + "."
+                });
+                break;
+                
             case "JOIN_TORTOISE":
                 passage(new String[] {
                     "\nEmerging from beneath a sandstone ledge, a " + CORAL + "Mojave Desert Tortoise" + RESET + " steps forward, answering your call " +
@@ -278,19 +293,16 @@ public class MenuStory {
             case "BAD_END":
                 badending();
                 titleText();
-                mainMenu();
                 break;
 
             case "BAD_END100":
                 // badending2();
                 titleText();
-                mainMenu();
                 break;
 
             case "TRUE_END":
                 trueEnding();
                 titleText();
-                mainMenu();
                 break;
 
             default:
