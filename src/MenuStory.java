@@ -305,6 +305,11 @@ public class MenuStory {
                 titleText();
                 break;
 
+            case "PROGRESS":
+                passage(new String[] {
+                    "\nProgress Rate: [progress%]"
+                });
+                break;
             default:
                 break;
         }
