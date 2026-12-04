@@ -26,14 +26,15 @@ public class Map{
         this.compRate = compRate;
         this.nodes = new Node[]{
             new Node(0, "START",      new int[] { 1 }, false),
-            new Node(1, "CAMP",       new int[] { 2, 3, 4 }, false),
-            new Node(2, "OASIS",      new int[] { 5 }, false),
-            new Node(3, "CAMP",       new int[] { 6 }, false),
+            new Node(1, "CAMP",       new int[] { 2, 3 }, false),
+            new Node(2, "OASIS",      new int[] { 4 }, false),
+            new Node(3, "CAMP",       new int[] { 5 }, false),
             new Node(4, "CAMP",       new int[] { 6 }, false),
-            new Node(5, "CAMP",       new int[] { 7 }, false),
-            new Node(6, "CAMP",       new int[] { 7 }, false),
-            new Node(7, "OASIS",       new int[] { 11, 8 }, false),
-            new Node(8, "CAMP",       new int[] { 11 }, false),
+            new Node(5, "OASIS",       new int[] { 6 }, false),
+            new Node(6, "CAMP",       new int[] { 7 , 8 }, false),
+            new Node(7, "CAMP",       new int[] { 11 }, false),
+            new Node(8, "OASIS",       new int[] { 9 }, false),
+            new Node(9, "CAMP",       new int[] { 11 }, false),
             new Node(11, "FINAL BOSS", new int[] {}, false)
         };
         nodes[0].visited = true;
@@ -70,11 +71,10 @@ public class Map{
         public void printMap() {
             MenuStory.clearScreen();
             System.out.println("\n=========================== DESERT PATH MAP ===========================");
-            System.out.println("Route: \n(0) START -> (1) CAMP -> [(2) OASIS / (3) CAMP / (4) CAMP]");
-            System.out.println("-> {(2) OASIS -> (5) CAMP | (3)/(4) CAMP -> (6) CAMP}");
-            System.out.println("-> (7) OASIS -> [(8) CAMP / (9) CAMP]");
-            System.out.println("-> *(8) CAMP -> (11) FINAL BOSS");
-            System.out.println("-> *(9) CAMP -> (10) OASIS -> (11) FINAL BOSS");
+            System.out.println("Route:");
+            System.out.println("(0) START -> (1) CAMP -> [(2) OASIS / (3) CAMP]");
+            System.out.println("-> {(2) OASIS -> (4) CAMP | (3) CAMP -> (5) OASIS} -> (6) CAMP");
+            System.out.println("-> [(7) CAMP -> (11) FINAL BOSS / (8) OASIS -> (9) CAMP -> (11) FINAL BOSS]");
             System.out.println("-------------------------------------------------------------------------");
             System.out.println();
             compRate.progressRate();

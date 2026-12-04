@@ -401,12 +401,11 @@ public class Battle {
         int filledWater = mizu.getMaxWater()/5-mizu.getWater()/5;
         String waterBar = " ~ ".repeat(waterCount);
         String emptyWaterBar = "   ".repeat(filledWater);
-        System.out.println(" ");
-        System.out.println(" ");
-        System.out.println(">>>>> TURN " + CYAN+ turnCounter +RESET + " <<<<<");
+        System.out.println();
+        System.out.println();
         compRate.progressRate();
-        System.out.println(" ");
-        System.out.println(" ");
+        System.out.println(">>>>> TURN " + CYAN+ turnCounter +RESET + " <<<<<");
+        System.out.println();
         int barLength = 0;
         for (int i = 0; i < enemies.length; i++) {
             if (enemies[i] != null && enemies[i].isKnockedOut()) {

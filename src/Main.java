@@ -107,8 +107,6 @@ public class Main {
                         addToParty(party, sheep);
                         MenuStory.showStory("JOIN_SHEEP");
                     } 
-                    // addToParty(party, sheep);
-                    // MenuStory.showStory("JOIN_SHEEP");
                 } else if ("CAMP".equals(current.nodeType)) {
                     Enemy[] campEnemies;
                     boolean isFinalBoss = false;
@@ -116,12 +114,16 @@ public class Main {
                         campEnemies = new Enemy[] {createStakeBot(), createSurveyDrone()};
                     } else if (current.id == 3 || current.id == 4) {
                         campEnemies = new Enemy[] {createStakeBot(), createTrencher()};
-                    } else if (current.id == 5 || current.id == 6) {
+                    } else if (current.id == 5) {
                         campEnemies = new Enemy[] {createTrencher(), createDroneAid()};
-                    } else if (current.id == 8 || current.id == 9) {
+                    } else if (current.id == 6) {
+                        campEnemies = new Enemy[] {createvSiphon(), createDroneAid()}; 
+                    } else if (current.id == 7 ) {
                         campEnemies = new Enemy[] {createvSiphon(), createDroneAid(), createSurveyDrone()};
+                    } else if (current.id == 8) {
+                        campEnemies = new Enemy[] {createTrencher(), createStakeBot(), createStakeBot()};
                     } else {
-                        campEnemies = new Enemy[] {createTrencher(), createStakeBot(), createDroneAid()};
+                        campEnemies = new Enemy[] {createTrencher(), createTrencher(), createDroneAid()};
                     }
 
                     Battle battle = new Battle(party, campEnemies, mizu, scan, compRate, isFinalBoss);
@@ -141,8 +143,8 @@ public class Main {
                         MenuStory.showStory("JOIN_OWL");
                         MenuStory.showStory("CAMP_1_CLEAR");
                     } else if (current.id == 3 || current.id == 4) {
-                        addToParty(party, sheep);
-                        MenuStory.showStory("JOIN_SHEEP");
+                        // addToParty(party, tortoise);
+                        MenuStory.showStory("JOIN_TORTOISE");
                         MenuStory.showStory("CAMP_MID_CLEAR");
                     } else {
                         MenuStory.showStory("CAMP_MID_CLEAR");

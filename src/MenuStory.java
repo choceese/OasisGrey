@@ -176,7 +176,9 @@ public class MenuStory {
 
         "One by one, the flora and "+CORAL+"fauna"+RESET+" of the "+GOLD+"desert"+RESET+" perished in the tides of sand. Engulfed in sorrow and \nguilt, you, "+
         "the Spirit of the Springs, eventually accepted your fate and perished in silence. Now, \nthe "+GOLD+"desert"+RESET+" has become a "+
-        "lifeless graveyard, transformed into a "+GREY+"grey oasis of steel."+RESET
+        "lifeless graveyard, transformed into a "+GREY+"grey oasis of steel."+RESET,
+
+        CORAL+"GAME OVER"+RESET
     };
     public static void badending() {
         passage(BadEnd);
@@ -189,11 +191,13 @@ public class MenuStory {
         GREY+"its"+RESET+" operations.",
 
         "The "+CORAL+"animals"+RESET+" no longer have your blessing, as you have become severely weakened, and none shall be able to \nhalt the "+
-        GREY+"artificial intelligence\u2019s"+RESET+" deadly protocols.",
+        GREY+"artificial intelligence's"+RESET+" deadly protocols.",
 
         "One by one, the flora and "+CORAL+"fauna"+RESET+" of the "+GOLD+"desert"+RESET+" perished in the tides of sand. Engulfed in sorrow and \nguilt, you, "+
         "the Spirit of the Springs, eventually accepted your fate and perished in silence. Now, \nthe "+GOLD+"desert"+RESET+" has become a "+
-        "lifeless graveyard, transformed into a "+GREY+"grey oasis of steel."+RESET
+        "lifeless graveyard, transformed into a "+GREY+"grey oasis of steel."+RESET, 
+
+        CORAL+"GAME OVER"+RESET
     };
     public static void badending2() {
         passage(BadEnd2);
