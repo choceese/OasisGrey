@@ -398,12 +398,13 @@ public class Battle {
     }
     public void showBattleState() {
         int waterCount = mizu.getWater()/5;
-        int filledWater = (mizu.getMaxWater()-mizu.getWater())/5;
+        int filledWater = mizu.getMaxWater()/5-mizu.getWater()/5;
         String waterBar = " ~ ".repeat(waterCount);
         String emptyWaterBar = "   ".repeat(filledWater);
         System.out.println(" ");
         System.out.println(" ");
         System.out.println(">>>>> TURN " + CYAN+ turnCounter +RESET + " <<<<<");
+        compRate.progressRate();
         System.out.println(" ");
         System.out.println(" ");
         int barLength = 0;

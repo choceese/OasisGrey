@@ -64,7 +64,7 @@ public class Map{
         public void printMap() {
             MenuStory.clearScreen();
             System.out.println("\n===================== DESERT PATH MAP =====================");
-            System.out.println("Route: (0) START -> (1) CAMP -> [(2) OASIS / (3) CAMP / (4) CAMP]");
+            System.out.println("Route: \n(0) START -> (1) CAMP -> [(2) OASIS / (3) CAMP / (4) CAMP]");
             System.out.println("-> {(2) OASIS: (5) CAMP | (3)/(4) CAMP: (6) CAMP}");
             System.out.println("-> (7) FINAL BOSS");
             System.out.println("-----------------------------------------------------------");
