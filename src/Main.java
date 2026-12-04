@@ -80,7 +80,9 @@ public class Main {
             party[0] = lizard;
 
             Water mizu = new Water(30);
-            Map mainMap = new Map(scan);
+            DataCenter compRate = new DataCenter(100);
+            Map mainMap = new Map(scan, compRate);
+
             boolean sessionEnded = false;
 
             while (!sessionEnded) {
@@ -91,6 +93,7 @@ public class Main {
 
                 if ("OASIS".equals(current.nodeType)) {
                     MenuStory.showStory("OASIS_REACHED");
+                    boolean isFinalBoss = false;
                     for (Animal a : party) {
                         if (a != null && !a.isKnockedOut()) {
                             a.heal(10);
@@ -102,6 +105,7 @@ public class Main {
                     MenuStory.showStory("JOIN_SHEEP");
                 } else if ("CAMP".equals(current.nodeType)) {
                     Enemy[] campEnemies;
+                    boolean isFinalBoss = false;
                     if (current.id == 1) {
                         campEnemies = new Enemy[] {createStakeBot(), createSurveyDrone()};
                     } else if (current.id == 3 || current.id == 4) {
@@ -110,7 +114,7 @@ public class Main {
                         campEnemies = new Enemy[] {createTrencher(), createDroneAid()};
                     }
 
-                    Battle battle = new Battle(party, campEnemies, mizu, scan);
+                    Battle battle = new Battle(party, campEnemies, mizu, scan, compRate, isFinalBoss);
                     battle.run();
 
                     if (battle.isPartyDefeated()) {
@@ -128,9 +132,10 @@ public class Main {
                         MenuStory.showStory("CAMP_MID_CLEAR");
                     }
                 } else if ("FINAL BOSS".equals(current.nodeType)) {
+                    boolean isFinalBoss = true;
                     MenuStory.showStory("APPROACH_BOSS");
                     Enemy[] bossGang = new Enemy[] {createvSiphon(), createFinalBoss(), createTrencher()};
-                    Battle bossBattle = new Battle(party, bossGang, mizu, scan);
+                    Battle bossBattle = new Battle(party, bossGang, mizu, scan, compRate, isFinalBoss);
                     bossBattle.run();
 
                     if (!bossBattle.isPartyDefeated()) {

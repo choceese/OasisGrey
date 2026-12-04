@@ -16,8 +16,10 @@ public class Map{
     private final Node[] nodes;  
     private Node currentNode;   
     private final Scanner scan;
-    public Map(Scanner scan){
+    private DataCenter compRate;
+    public Map(Scanner scan, DataCenter compRate){
         this.scan = scan;
+        this.compRate = compRate;
         this.nodes = new Node[]{
             new Node(0, "START",      new int[] { 1 }, false),
             new Node(1, "CAMP",       new int[] { 2, 3, 4 }, false),
@@ -60,15 +62,19 @@ public class Map{
         }
 
         public void printMap() {
+            MenuStory.clearScreen();
             System.out.println("\n===================== DESERT PATH MAP =====================");
             System.out.println("Route: (0) START -> (1) CAMP -> [(2) OASIS / (3) CAMP / (4) CAMP]");
             System.out.println("-> {(2) OASIS: (5) CAMP | (3)/(4) CAMP: (6) CAMP}");
             System.out.println("-> (7) FINAL BOSS");
             System.out.println("-----------------------------------------------------------");
+            System.out.println();
+            battle.progressRate();
             for (Node n : nodes) {
                 System.out.printf("(%d) [%-10s] - %s%n", n.id, n.nodeType, getNodeStatus(n));
             }
             System.out.println("===========================================================");
+            System.out.println("Current Node: (" + currentNode.id + ") " + currentNode.nodeType);
         }
         public Node chooseNextNode() {
             if (currentNode.nextIds.length == 0) {
@@ -106,6 +112,7 @@ public class Map{
                 }
 
                 target.visited = true;
+                MenuStory.clearScreen();
                 currentNode = target;
                 return currentNode;
             }

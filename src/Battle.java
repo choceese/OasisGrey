@@ -8,8 +8,11 @@ public class Battle {
     private Enemy[] enemies;
     private Water mizu;
     private int water;
+    private DataCenter compRate;
     private int turnCounter = 1;
     private boolean[] hasActed;
+    private boolean isFinalBoss;
+    private int maxrate;
     public static final String CYAN= "\u001B[38;5;117m";
     public static final String RESET = "\u001B[0m";
     public static final String GOLD = "\u001B[38;5;222m";
@@ -24,12 +27,13 @@ public class Battle {
     Random rand = new Random();
      //for a While loop to keep looping until one of the IF conditions inside is "handled"
 
-    public Battle(Animal[] party, Enemy[] enemies, Water mizu, Scanner scan) {
+    public Battle(Animal[] party, Enemy[] enemies, Water mizu, Scanner scan, DataCenter compRate, boolean isFinalBoss) {
         this.party = party;
         this.enemies = enemies;
         this.mizu = mizu;
         this.scan = scan;
-
+        this.compRate = compRate;
+        this.isFinalBoss = isFinalBoss;
     }
     public boolean isPartyDefeated() {
         for (Animal a : party) {
@@ -385,17 +389,32 @@ public class Battle {
         for (int i = 0; i < party.length; i++) {
             if (party[i] != null && !party[i].isKnockedOut()) {
                 String animalBlock = (party[i].getBlock() > 0) ? " [Block: " + party[i].getBlock() + "]" : "";
-                String animalActed = (hasActed != null && hasActed[i]) ? "[Has Acted] " : "";
+                String animalActed = (hasActed != null && hasActed[i]) ? " [Has Acted] " : "";
                 System.out.println((i + 1) + ") " + ORANGE + party[i].getName() + RESET
                 + CORAL + " (" + party[i].getHP() + "/" + party[i].getMaxHp() + ")" + RESET
                 + GOLD + animalBlock + RESET + animalActed);
             }
         }
     }
+    public void progressRate() {
+        int rate = compRate.getCompletionRate();
+        int rateCount = rate / 5;
+        int filledRate = (100-rate) / 5;
+        String completionBar = "[x]".repeat(rateCount);
+        String emptyCompletionBar = "[ ]".repeat(filledRate);
+        System.out.println("Current Progress Rate");
+        System.out.println(completionBar + emptyCompletionBar + " " + rate + "%");
+        System.out.println();
+    }
     public void showBattleState() {
+        int waterCount = mizu.getWater()/5;
+        int filledWater = (mizu.getMaxWater()-mizu.getWater())/5;
+        String waterBar = " ~ ".repeat(waterCount);
+        String emptyWaterBar = "   ".repeat(filledWater);
         System.out.println(" ");
         System.out.println(" ");
         System.out.println(">>>>> TURN " + CYAN+ turnCounter +RESET + " <<<<<");
+        System.out.println(" ");
         System.out.println(" ");
         int barLength = 0;
         for (int i = 0; i < enemies.length; i++) {
@@ -436,16 +455,18 @@ public class Battle {
         }
         System.out.println(" ");
         
-        System.out.println("   ");
+        System.out.println(" ");
         System.out.println("=".repeat(Math.max(0, barLength)));
         System.out.println("   ");
-        System.out.println(CYAN + "Water: " + mizu.getWater() + RESET);
+        System.out.printf(CYAN+ "WATER {" + waterBar + emptyWaterBar +"} " + mizu.getWater()+RESET);
+        System.out.println(" ");
     }
     public void individualAnimalTurn(Animal a) {
         boolean checkWhileExecuteBasic = false;
         boolean checkWhileExecuteSuper = false;
         System.out.println(" ");
         System.out.println(" ");
+        MenuStory.clearScreen();
         System.out.println("It's " + ORANGE+a.getName()+RESET + "'s turn");
         do {
         ourChoicesPrint(a);
@@ -579,11 +600,21 @@ public class Battle {
             MenuStory.showStory("BAD_END");
         }
     }
-    public void win(){
-        System.out.println("You win??? YOU WIN!!!!! :) ");
-        System.out.print("Press enter to continue...");
-        scan.nextLine();
+    public void rate(){
+        
     }
+    public void win() {
+    System.out.println("You win??? YOU WIN!!!!! :) ");
+    if (isFinalBoss == false) {
+        if (compRate != null) {
+            compRate.addCompletion(20);
+        }
+        System.out.println("Be warned, progress rate has been increased by 20%");
+        System.out.println();
+    }
+    System.out.print("Press enter to continue...");
+    scan.nextLine();
+}
     public Animal[] getParty() {
         return party;
     }

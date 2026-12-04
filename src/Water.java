@@ -19,4 +19,7 @@ public class Water {
     public int getWater() {
         return waterHp;
     }
+    public int getMaxWater() {
+        return waterMaxHp;
+    }
 }
