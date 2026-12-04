@@ -7,7 +7,6 @@ public class DataCenter {
         this.completionRate = 0;
     }
 
-
     public void addCompletion(int amount) {
         completionRate += amount;
         if (completionRate > maxRate) {
@@ -24,5 +23,15 @@ public class DataCenter {
 
     public boolean isFull() {
         return completionRate >= maxRate;
+    }
+    public void progressRate() {
+        int rate = getCompletionRate();
+        int rateCount = rate / 5;
+        int filledRate = (100-rate) / 5;
+        String completionBar = "[x]".repeat(rateCount);
+        String emptyCompletionBar = "[ ]".repeat(filledRate);
+        System.out.println("Current Progress Rate");
+        System.out.println(completionBar + emptyCompletionBar + " " + rate + "%");
+        System.out.println();
     }
 }

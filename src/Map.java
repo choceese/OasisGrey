@@ -69,7 +69,7 @@ public class Map{
             System.out.println("-> (7) FINAL BOSS");
             System.out.println("-----------------------------------------------------------");
             System.out.println();
-            battle.progressRate();
+            compRate.progressRate();
             for (Node n : nodes) {
                 System.out.printf("(%d) [%-10s] - %s%n", n.id, n.nodeType, getNodeStatus(n));
             }

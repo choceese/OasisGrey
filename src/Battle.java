@@ -396,16 +396,6 @@ public class Battle {
             }
         }
     }
-    public void progressRate() {
-        int rate = compRate.getCompletionRate();
-        int rateCount = rate / 5;
-        int filledRate = (100-rate) / 5;
-        String completionBar = "[x]".repeat(rateCount);
-        String emptyCompletionBar = "[ ]".repeat(filledRate);
-        System.out.println("Current Progress Rate");
-        System.out.println(completionBar + emptyCompletionBar + " " + rate + "%");
-        System.out.println();
-    }
     public void showBattleState() {
         int waterCount = mizu.getWater()/5;
         int filledWater = (mizu.getMaxWater()-mizu.getWater())/5;
