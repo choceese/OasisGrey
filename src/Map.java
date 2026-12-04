@@ -30,7 +30,7 @@ public class Map{
             new Node(2, "OASIS",      new int[] { 4 }, false),
             new Node(3, "CAMP",       new int[] { 5 }, false),
             new Node(4, "CAMP",       new int[] { 6 }, false),
-            new Node(5, "OASIS",       new int[] { 6 }, false),
+            new Node(5, "OASIS",       new int[] { 6 , 7 }, false),
             new Node(6, "CAMP",       new int[] { 7 , 8 }, false),
             new Node(7, "CAMP",       new int[] { 11 }, false),
             new Node(8, "OASIS",       new int[] { 9 }, false),
@@ -73,13 +73,13 @@ public class Map{
             System.out.println("\n=========================== DESERT PATH MAP ===========================");
             System.out.println("Route:");
             System.out.println("(0) START -> (1) CAMP -> [(2) OASIS / (3) CAMP]");
-            System.out.println("-> {(2) OASIS -> (4) CAMP | (3) CAMP -> (5) OASIS} -> (6) CAMP");
-            System.out.println("-> [(7) CAMP -> (11) FINAL BOSS / (8) OASIS -> (9) CAMP -> (11) FINAL BOSS]");
+            System.out.println("-> {(2) OASIS -> (4) CAMP | (3) CAMP -> (5) OASIS -> [(6) CAMP / (7) CAMP]}");
+            System.out.println("-> (6) CAMP -> [(7) CAMP -> (11) FINAL BOSS | (8) OASIS -> (9) CAMP -> (11) FINAL BOSS]");
             System.out.println("-------------------------------------------------------------------------");
             System.out.println();
             compRate.progressRate();
             for (Node n : nodes) {
-                System.out.printf("(%d) [%-10s] - %s%n", n.id, n.nodeType, getNodeStatus(n));
+                System.out.printf("(%d) [%-12s] - %s%n", n.id, n.nodeType, getNodeStatus(n));
             }
             System.out.println("===========================================================");
             System.out.println("Current Node: (" + currentNode.id + ") " + currentNode.nodeType);
