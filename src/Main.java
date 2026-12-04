@@ -130,6 +130,10 @@ public class Main {
                     if (battle.isPartyDefeated()) {
                         sessionEnded = true;
                         break;
+                    } else if (compRate.getCompletionRate() == 100) {
+                        MenuStory.showStory("BAD_END100");
+                        sessionEnded = true;
+                        break;
                     }
 
                     if (current.id == 1) {
