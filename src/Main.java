@@ -93,16 +93,22 @@ public class Main {
 
                 if ("OASIS".equals(current.nodeType)) {
                     MenuStory.showStory("OASIS_REACHED");
-                    boolean isFinalBoss = false;
                     for (Animal a : party) {
                         if (a != null && !a.isKnockedOut()) {
                             a.heal(10);
                         }
                     }
                     mizu.restoreWater();
+                    compRate.addCompletion(20);
+                    System.out.println("Be warned, progress rate has been increased by 20%");
+                    System.out.println();
                     MenuStory.enterCont();
-                    addToParty(party, sheep);
-                    MenuStory.showStory("JOIN_SHEEP");
+                    if (current.id == 2) {
+                        addToParty(party, sheep);
+                        MenuStory.showStory("JOIN_SHEEP");
+                    } 
+                    // addToParty(party, sheep);
+                    // MenuStory.showStory("JOIN_SHEEP");
                 } else if ("CAMP".equals(current.nodeType)) {
                     Enemy[] campEnemies;
                     boolean isFinalBoss = false;
@@ -110,8 +116,12 @@ public class Main {
                         campEnemies = new Enemy[] {createStakeBot(), createSurveyDrone()};
                     } else if (current.id == 3 || current.id == 4) {
                         campEnemies = new Enemy[] {createStakeBot(), createTrencher()};
-                    } else {
+                    } else if (current.id == 5 || current.id == 6) {
                         campEnemies = new Enemy[] {createTrencher(), createDroneAid()};
+                    } else if (current.id == 8 || current.id == 9) {
+                        campEnemies = new Enemy[] {createvSiphon(), createDroneAid(), createSurveyDrone()};
+                    } else {
+                        campEnemies = new Enemy[] {createTrencher(), createStakeBot(), createDroneAid()};
                     }
 
                     Battle battle = new Battle(party, campEnemies, mizu, scan, compRate, isFinalBoss);
@@ -129,6 +139,8 @@ public class Main {
                     } else if (current.id == 3 || current.id == 4) {
                         addToParty(party, sheep);
                         MenuStory.showStory("JOIN_SHEEP");
+                        MenuStory.showStory("CAMP_MID_CLEAR");
+                    } else {
                         MenuStory.showStory("CAMP_MID_CLEAR");
                     }
                 } else if ("FINAL BOSS".equals(current.nodeType)) {

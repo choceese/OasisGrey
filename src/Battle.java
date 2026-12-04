@@ -595,17 +595,15 @@ public class Battle {
         
     }
     public void win() {
-    System.out.println("You win??? YOU WIN!!!!! :) ");
-    if (isFinalBoss == false) {
-        if (compRate != null) {
+        System.out.println("You win??? YOU WIN!!!!! :) ");
+        if (isFinalBoss == false) {
             compRate.addCompletion(20);
+            System.out.println("Be warned, progress rate has been increased by 20%");
+            System.out.println();
         }
-        System.out.println("Be warned, progress rate has been increased by 20%");
-        System.out.println();
+        System.out.print("Press enter to continue...");
+        scan.nextLine();
     }
-    System.out.print("Press enter to continue...");
-    scan.nextLine();
-}
     public Animal[] getParty() {
         return party;
     }
