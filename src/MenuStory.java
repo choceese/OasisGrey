@@ -236,7 +236,7 @@ public class MenuStory {
 
             case "CAMP_MID_CLEAR":
                 passage(new String[] {
-                    "\nScrap metal scatters across the sand as another outpost goes dark. The towering silhouette\n of the " +
+                    "\nScrap metal scatters across the sand as another outpost goes dark. The towering silhouette \nof the " +
                     GREY + "Data Center" + RESET + " looms closer on the horizon, drawing the last reserves of " + CYAN + "water" + RESET + " \ntoward its core."
                 });
                 break;
