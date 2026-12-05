@@ -99,10 +99,15 @@ public class Main {
                         }
                     }
                     mizu.restoreWater();
-                    compRate.addCompletion(20);
-                    System.out.println("Be warned, progress rate has been increased by 20%");
+                    compRate.addCompletion(15);
+                    System.out.println("But be warned, progress rate has been increased by 15%");
                     System.out.println();
                     MenuStory.enterCont();
+                    if (compRate.getCompletionRate() >= 100) {
+                        MenuStory.showStory("BAD_END100");
+                        sessionEnded = true;
+                        break;
+                    }
                     if (current.id == 2) {
                         addToParty(party, sheep);
                         MenuStory.showStory("JOIN_SHEEP");
@@ -111,19 +116,17 @@ public class Main {
                     Enemy[] campEnemies;
                     boolean isFinalBoss = false;
                     if (current.id == 1) {
-                        campEnemies = new Enemy[] {createStakeBot(), createSurveyDrone()};
+                        campEnemies = new Enemy[] { createStakeBot(), createSurveyDrone() };
                     } else if (current.id == 3 || current.id == 4) {
-                        campEnemies = new Enemy[] {createStakeBot(), createTrencher()};
-                    } else if (current.id == 5) {
-                        campEnemies = new Enemy[] {createTrencher(), createDroneAid()};
+                        campEnemies = new Enemy[] { createStakeBot(), createTrencher() };
                     } else if (current.id == 6) {
-                        campEnemies = new Enemy[] {createvSiphon(), createDroneAid()}; 
-                    } else if (current.id == 7 ) {
-                        campEnemies = new Enemy[] {createvSiphon(), createDroneAid(), createSurveyDrone()};
-                    } else if (current.id == 8) {
-                        campEnemies = new Enemy[] {createTrencher(), createStakeBot(), createStakeBot()};
+                        campEnemies = new Enemy[] { createvSiphon(), createDroneAid() };
+                    } else if (current.id == 7) {
+                        campEnemies = new Enemy[] { createvSiphon(), createDroneAid(), createSurveyDrone() };
+                    } else if (current.id == 9) {
+                        campEnemies = new Enemy[] { createTrencher(), createTrencher(), createDroneAid() };
                     } else {
-                        campEnemies = new Enemy[] {createTrencher(), createTrencher(), createDroneAid()};
+                        campEnemies = new Enemy[] { createvSiphon(), createTrencher(), createDroneAid() };
                     }
 
                     Battle battle = new Battle(party, campEnemies, mizu, scan, compRate, isFinalBoss);
@@ -132,7 +135,8 @@ public class Main {
                     if (battle.isPartyDefeated()) {
                         sessionEnded = true;
                         break;
-                    } else if (compRate.getCompletionRate() == 100) {
+                    } 
+                    if (compRate.getCompletionRate() >= 100) {
                         MenuStory.showStory("BAD_END100");
                         sessionEnded = true;
                         break;
@@ -165,39 +169,5 @@ public class Main {
             }
         }
     }
-}
-
-        // Battle battle = new Battle(party, gang, mizu, scan);
-        // battle.run();
-        /*
-        for (Enemy enemy : enemies) {
-            enemy.chooseIntent();
-            System.out.print(current intent)
-        }
-        while (areEnemiesDefeated = false) {
-            for (Animal unit : party) {
-                chooseAbility = scan.nextInt();
-                if (chooseAbility = 1) {
-                    basicSkill 
-                }
-                else {
-                    specialSkill    
-                }
-                for (Enemy enemy : enemies) {
-
-                }
-                for (Enemy enemy : enemies) {
-                    enemy.executeIntent
-                }
-            }
-        }
-    
-        
-        
-        
-        
-        
-        */
-        
-        
+}       
 

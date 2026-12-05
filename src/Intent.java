@@ -10,11 +10,4 @@ class Intent {
         this.value = value;
         this.weight = weight;
     }
-
-    String describe() {
-        return label + ": " + type + " " + value;
-    }
-    String getName() {
-        return type;
-    }
 }

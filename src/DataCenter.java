@@ -16,18 +16,16 @@ public class DataCenter {
             completionRate = 0;
         }
     }
-
     public int getCompletionRate() {
         return completionRate;
     }
-
     public boolean isFull() {
         return completionRate >= maxRate;
     }
     public void progressRate() {
-        int rate = getCompletionRate();
+        int rate = completionRate;
         int rateCount = rate / 5;
-        int filledRate = (100-rate) / 5;
+        int filledRate = (maxRate - rate) / 5;
         String completionBar = "[x]".repeat(rateCount);
         String emptyCompletionBar = "[ ]".repeat(filledRate);
         System.out.println("Current Progress Rate");

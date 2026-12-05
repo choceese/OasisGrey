@@ -25,16 +25,17 @@ public class Map{
         this.scan = scan;
         this.compRate = compRate;
         this.nodes = new Node[]{
-            new Node(0, "START",      new int[] { 1 }, false),
-            new Node(1, "CAMP",       new int[] { 2, 3 }, false),
-            new Node(2, "OASIS",      new int[] { 4 }, false),
-            new Node(3, "CAMP",       new int[] { 5 }, false),
-            new Node(4, "CAMP",       new int[] { 6 }, false),
-            new Node(5, "OASIS",       new int[] { 6 , 7 }, false),
-            new Node(6, "CAMP",       new int[] { 7 , 8 }, false),
-            new Node(7, "CAMP",       new int[] { 11 }, false),
-            new Node(8, "OASIS",       new int[] { 9 }, false),
-            new Node(9, "CAMP",       new int[] { 11 }, false),
+            new Node(0, "START", new int[] { 1 }, false),
+            new Node(1, "CAMP", new int[] { 2, 3 }, false),
+            new Node(2, "OASIS", new int[] { 4 }, false),
+            new Node(3, "CAMP", new int[] { 5 }, false),
+            new Node(4, "CAMP", new int[] { 6 }, false),
+            new Node(5, "OASIS", new int[] { 6, 7 }, false),
+            new Node(6, "CAMP", new int[] { 7, 8 }, false),
+            new Node(7, "CAMP", new int[] { 9 }, false),
+            new Node(8, "OASIS",       new int[] { 10 }, false),
+            new Node(9, "CAMP",        new int[] { 11 }, false),
+            new Node(10, "CAMP",       new int[] { 11 }, false),
             new Node(11, "FINAL BOSS", new int[] {}, false)
         };
         nodes[0].visited = true;
@@ -72,9 +73,11 @@ public class Map{
             MenuStory.clearScreen();
             System.out.println("\n=========================== DESERT PATH MAP ===========================");
             System.out.println("Route:");
-            System.out.println("(0) START -> (1) CAMP -> [(2) OASIS / (3) CAMP]");
-            System.out.println("-> {(2) OASIS -> (4) CAMP | (3) CAMP -> (5) OASIS -> [(6) CAMP / (7) CAMP]}");
-            System.out.println("-> (6) CAMP -> [(7) CAMP -> (11) FINAL BOSS | (8) OASIS -> (9) CAMP -> (11) FINAL BOSS]");
+            System.out.println("(0) START -> (1) CAMP -> [(2) OASIS -> (4) CAMP | (3) CAMP -> (5) OASIS]");
+            System.out.println("-> (5) OASIS -> [(6) CAMP | (7) CAMP]");
+            System.out.println("-> (6) CAMP -> [(7) CAMP | (8) OASIS]");
+            System.out.println("-> (7) CAMP -> (9) CAMP -> (11) FINAL BOSS");
+            System.out.println("-> (8) OASIS -> (10) CAMP [detour] -> (11) FINAL BOSS");
             System.out.println("-------------------------------------------------------------------------");
             System.out.println();
             compRate.progressRate();

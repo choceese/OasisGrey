@@ -17,10 +17,6 @@ public class Animal {
             this.specialValue = specialValue;
             block = 0;
         }
-        public void describe () {
-            System.out.println(label);
-            System.out.println("HP: " + hp + "/" + maxHP);
-        }
         public void mark(int bonus) {
             markBonus += bonus;
         }

@@ -2,15 +2,11 @@ import java.util.Random;
 public class Enemy {
     private int hp;
     private int maxHP;
-    private int attack;
     private int block = 0;
     private String name;
-    private int heat;
-    private int turnCounter;
     private Intent[] options;
     private Intent currentIntent;
     private Random rand = new Random();
-    private int markBonus;
     private boolean usesCycle;
     private int cycleIndex = 0;
 
@@ -20,10 +16,6 @@ public class Enemy {
         this.hp = maxHP;
         this.options = options;
         this.usesCycle = usesCycle;
-    }
-    public void describe() {
-        System.out.println(name);
-        System.out.println("HP: " + hp + "/" + maxHP);
     }
     public void takeDamage(int amount) {
         int absorbed = Math.min(block, amount);
@@ -60,7 +52,7 @@ public class Enemy {
         
     }
     
-    public void chooseIntent() { //this assigns value to Enemy's currentIntent field
+    public void chooseIntent() {
         if (usesCycle) {
             if (cycleIndex > 2) {
                 cycleIndex = 0;

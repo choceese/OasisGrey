@@ -7,22 +7,18 @@ public class Battle {
     private Animal[] party;
     private Enemy[] enemies;
     private Water mizu;
-    private int water;
     private DataCenter compRate;
     private int turnCounter = 1;
     private boolean[] hasActed;
     private boolean isFinalBoss;
-    private int maxrate;
     public static final String CYAN= "\u001B[38;5;117m";
     public static final String RESET = "\u001B[0m";
     public static final String GOLD = "\u001B[38;5;222m";
     public static final String CORAL = "\u001B[38;5;210m";
     public static final String GREY = "\u001B[38;5;103m";
-    public static final String LIGHTGREY = "\u001B[38;5;37m";
     public static final String ORANGE= "\u001B[38;5;223m";
     public static final String PURPLE = "\u001B[38;5;177m";
     public static final String PINK = "\u001B[38;5;218m";
-
     Scanner scan = new Scanner(System.in);
     Random rand = new Random();
      //for a While loop to keep looping until one of the IF conditions inside is "handled"
@@ -138,7 +134,7 @@ public class Battle {
         while (true) {
             int choice = readNumber(selectEnemies.size());
             if (selectEnemies.get(choice - 1) != null && !selectEnemies.get(choice - 1).isKnockedOut()) {
-                clearScreen();
+                MenuStory.clearScreen();
                 return selectEnemies.get(choice - 1);
             } else {
                 System.out.println("That target is already defeated. Choose another.");
@@ -146,20 +142,22 @@ public class Battle {
         }
     }
     public Animal chooseAllyTarget() {
+        List<Animal> selectAllies = new ArrayList<>();
         System.out.println(" ");
         for (int i = 0; i < party.length; i++) {
             if (party[i] != null && !party[i].isKnockedOut()) {
+                selectAllies.add(party[i]);
                 System.out.println((i + 1) + ") " + ORANGE+party[i].getName()+RESET + CORAL+" (" + party[i].getHP() + "/" + party[i].getMaxHp() + ")"+RESET);
             }
         }
         while (true) {
         System.out.println("Choose target (number).");
         
-            int choice = readNumber(party.length);
+            int choice = readNumber(selectAllies.size());
             
-            if (party[choice - 1] != null && !party[choice - 1].isKnockedOut()) {
-                clearScreen();
-                return party[choice - 1];
+            if (selectAllies.get(choice - 1) != null && !selectAllies.get(choice - 1).isKnockedOut()) {
+                MenuStory.clearScreen();
+                return selectAllies.get(choice - 1);
             } else {
                 System.out.println("That ally is knocked out. Choose another.");
             }
@@ -197,7 +195,7 @@ public class Battle {
         while (true) {
             System.out.print("Choose target (number): ");
             int choice = readNumber(i);
-            clearScreen();
+            MenuStory.clearScreen();
             if (choice > 0 && choice <= selectAnimals.size()) {
                 return new animalAndEnemy(selectAnimals.get(choice - 1), null);
             }
@@ -377,12 +375,6 @@ public class Battle {
             }
             return false;
         }
-        
-    
-    public static void clearScreen() {
-    System.out.print("\033[H\033[2J");
-    System.out.flush();
-    }
 
     public void printPartyChoices() {
         System.out.println(" ");
@@ -551,7 +543,9 @@ public class Battle {
     }
     public void enemyPhase() {
         for (Enemy e : enemies) {
-            e.resetBlock();
+            if (e != null && !e.isKnockedOut()) {   
+                e.resetBlock();
+            }
         }
         for (Enemy e : enemies) {
             if (e != null && !e.isKnockedOut()) {
@@ -578,7 +572,7 @@ public class Battle {
             } else {
                 System.out.println("Press enter to continue...");
                 scan.nextLine();
-                clearScreen();
+                MenuStory.clearScreen();
             }
             endRound();
         }
@@ -590,14 +584,12 @@ public class Battle {
             MenuStory.showStory("BAD_END");
         }
     }
-    public void rate(){
-        
-    }
     public void win() {
         System.out.println("You win??? YOU WIN!!!!! :) ");
         if (isFinalBoss == false) {
-            compRate.addCompletion(20);
-            System.out.println("Be warned, progress rate has been increased by 20%");
+            compRate.addCompletion(15);
+            System.out.println("Be warned, progress rate has been increased by 15%");
+            MenuStory.showStory("PROGRESS");
             System.out.println();
         }
         System.out.print("Press enter to continue...");
