@@ -21,7 +21,6 @@ public class Battle {
     public static final String PINK = "\u001B[38;5;218m";
     Scanner scan = new Scanner(System.in);
     Random rand = new Random();
-     //for a While loop to keep looping until one of the IF conditions inside is "handled"
 
     public Battle(Animal[] party, Enemy[] enemies, Water mizu, Scanner scan, DataCenter compRate, boolean isFinalBoss) {
         this.party = party;
@@ -61,15 +60,12 @@ public class Battle {
             }
         }
 
-        // Nobody left to attack
         if (livingCount == 0) {
             return null;
         }
 
-        // Roll which living animal to hit: 0 means the first living one, 1 the second, and so on
         int chosen = rand.nextInt(livingCount);
 
-        // Pass 2: walk through the living animals until we reach the chosen one
         int seen = 0;
         for (Animal a : party) {
             if (a != null && !a.isKnockedOut()) {
@@ -79,7 +75,7 @@ public class Battle {
                 seen++;
             }
         }
-        return null; // never reached, but Java requires a return at the end
+        return null; 
     }
     public void chooseAllIntents() {
         for (Enemy e : enemies) {
@@ -207,21 +203,24 @@ public class Battle {
     public void ourChoicesPrint(Animal a) {
         if (a.getLabel().equals("sheep")) {
             System.out.println(" ");
-            System.out.println("(1) Head Ram: deal 7 damage to an enemy.");
-            System.out.println("(2) Cliff Charge "+CYAN+"(needs 3 water)"+RESET+": deal 21 damage to an enemy with full health");
+            System.out.println("(1) Head Ram: deal " + a.getBasic() + " damage to an enemy.");
+            System.out.println("(2) Cliff Charge "+CYAN+"(needs 3 water)"+RESET+": deal " + a.getSpecial() + " damage to an enemy with full health");
+            showWaterBar();
         }
         else if (a.getLabel().equals("owl")) {
             System.out.println(" ");
-            System.out.println("(1) Warning Hoot: heal 4 health OR do 4 damage.");
-            System.out.println("(2) Burrow Shelter "+CYAN+"(needs 3 water) "+RESET+": heal 20 HP to an ally with less than half HP");
+            System.out.println("(1) Warning Hoot: heal " + a.getBasic() + " health OR do " + a.getBasic() + " damage.");
+            System.out.println("(2) Burrow Shelter "+CYAN+"(needs 3 water) "+RESET+": heal " + a.getSpecial() + " HP to an ally with less than half HP");
+            showWaterBar();
         }
         else if (a.getLabel().equals("lizard")) {
             System.out.println(" ");
-            System.out.println("(1) Sand Spray: deal 3 damage to ALL enemies.");
-            System.out.println("(2) Ambush "+CYAN+"(needs 2 water) "+RESET+": do 15 damage to an enemy who is NOT attacking.");
+            System.out.println("(1) Sand Spray: deal " + a.getBasic() + " damage to ALL enemies.");
+            System.out.println("(2) Ambush "+CYAN+"(needs 2 water) "+RESET+": do " + a.getSpecial() + " damage to an enemy who is NOT attacking.");
+            showWaterBar();
         }
     }
-    public boolean everythingAboutBasic(Animal a) { //incomplete. Only able to take damage.
+    public boolean everythingAboutBasic(Animal a) {
         int value = a.getBasic();
         if (a.getLabel().equals("sheep")) {
             Enemy e = chooseEnemyTarget();
@@ -388,11 +387,15 @@ public class Battle {
             }
         }
     }
-    public void showBattleState() {
+    public void showWaterBar() {
         int waterCount = mizu.getWater()/5;
         int filledWater = mizu.getMaxWater()/5-mizu.getWater()/5;
         String waterBar = " ~ ".repeat(waterCount);
         String emptyWaterBar = "   ".repeat(filledWater);
+        System.out.printf(CYAN+ "WATER {" + waterBar + emptyWaterBar +"} " + mizu.getWater()+RESET);
+        System.out.println();
+    }
+    public void showBattleState() {
         System.out.println();
         System.out.println();
         compRate.progressRate();
@@ -440,8 +443,7 @@ public class Battle {
         System.out.println(" ");
         System.out.println("=".repeat(Math.max(0, barLength)));
         System.out.println("   ");
-        System.out.printf(CYAN+ "WATER {" + waterBar + emptyWaterBar +"} " + mizu.getWater()+RESET);
-        System.out.println(" ");
+        showWaterBar();
     }
     public void individualAnimalTurn(Animal a) {
         boolean checkWhileExecuteBasic = false;
@@ -497,8 +499,6 @@ public class Battle {
         }
     }
     public void endRound() {
-        //reset all animals block/status to 0
-        //reset all enemies block/status to 0
         turnCounter++;
     }
         
@@ -514,6 +514,15 @@ public class Battle {
                     + " on " + target.getName() + " for " + intent.value);
             }
         } 
+        else if (intent.type.equals("ATTACK ALL")){
+            for (Animal a : party) {
+                if (a != null && !a.isKnockedOut()) {
+                    a.takeDamage(intent.value);
+                }
+            }
+            System.out.println(e.getName() + " uses " + intent.label
+            + " on all allies for " + intent.value);
+        }
         else if (intent.type.equals("STEAL WATER")) {
             mizu.takeEvaporate(intent.value);
             System.out.println(e.getName() + " uses " + intent.label
@@ -521,7 +530,7 @@ public class Battle {
         }
         else if (intent.type.equals("HEAL")) {
             e.heal(intent.value);
-            System.out.println(e.getName() + " uses " + intent.label);
+            System.out.println(e.getName() + " uses " + intent.label + " and heals " + intent.value + " HP");
         } 
         else if (intent.type.equals("CHARGE")) {
             System.out.println(e.getName() + " uses " + intent.label);
