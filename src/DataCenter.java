@@ -28,8 +28,20 @@ public class DataCenter {
         int filledRate = (maxRate - rate) / 5;
         String completionBar = "[x]".repeat(rateCount);
         String emptyCompletionBar = "[ ]".repeat(filledRate);
-        System.out.println("Current Progress Rate");
+        System.out.println("Current Progress Rate:");
         System.out.println(completionBar + emptyCompletionBar + " " + rate + "%");
+        System.out.println();
+        String status;
+        if (rate < 30) {
+            status = "Little Completion";
+        } else if (rate < 60) {
+            status = "Moderate Completion";
+        } else if (rate < 90) {
+            status = "High Completion";
+        } else {
+            status = "ALMOST COMPLETE!!!";
+        }
+        System.out.println("Status: " + status);
         System.out.println();
     }
 }
