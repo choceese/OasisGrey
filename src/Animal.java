@@ -8,7 +8,7 @@ public class Animal {
         private int basicDamage;
         private int specialValue;
 
-        Animal (String label, String name, int hp, int maxHP, int basicDamage, int specialValue) { //retire is "is the animal dead or not?"
+        Animal (String label, String name, int hp, int maxHP, int basicDamage, int specialValue) {
             this.label = label;
             this.name = name;
             this.hp = hp;
