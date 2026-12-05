@@ -82,7 +82,8 @@ public class Map{
             System.out.println();
             compRate.progressRate();
             for (Node n : nodes) {
-                System.out.printf("(%d) [%-12s] - %s%n", n.id, n.nodeType, getNodeStatus(n));
+                String extraSpace = (n.id < 10) ? "  " : " ";
+                System.out.printf("(%d)" + extraSpace + " [%-12s] - %s%n", n.id, n.nodeType, getNodeStatus(n));
             }
             System.out.println("===========================================================");
             System.out.println("Current Node: (" + currentNode.id + ") " + currentNode.nodeType);
