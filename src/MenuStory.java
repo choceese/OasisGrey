@@ -8,7 +8,6 @@ public class MenuStory {
     public static final String GOLD = "\u001B[38;5;222m";
     public static final String CORAL = "\u001B[38;5;210m";
     public static final String GREY = "\u001B[38;5;103m";
-    private static DataCenter compRate;
     public static void clearScreen(){
         System.out.print("\033[H\033[2J");
         System.out.flush();
@@ -309,17 +308,9 @@ public class MenuStory {
                 titleText();
                 break;
 
-            case "PROGRESS":
-                showProgress(compRate.getCompletionRate());
-                break;
             default:
                 break;
         }
-    }
-    public static void showProgress(int completionRate) {
-        passage(new String[] {
-            "\nProgress Rate: [" + completionRate + "%]"
-        });
     }
     public static void playEnding(boolean isVictory) {
         if (isVictory == false) {

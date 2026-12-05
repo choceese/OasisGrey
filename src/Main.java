@@ -1,4 +1,3 @@
-// import com.google.gson.Gson; //this is to activate JSON
 import java.util.Scanner;
 
 public class Main {

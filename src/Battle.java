@@ -589,7 +589,6 @@ public class Battle {
         if (isFinalBoss == false) {
             compRate.addCompletion(15);
             System.out.println("Be warned, progress rate has been increased by 15%");
-            MenuStory.showStory("PROGRESS");
             System.out.println();
         }
         System.out.print("Press enter to continue...");
