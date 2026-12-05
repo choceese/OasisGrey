@@ -7,7 +7,7 @@ public class Main {
             new Intent("Mark", "DEBUFF", 3, 30),
             new Intent("Ping", "ATTACK", 4, 70)
         };
-        return new Enemy("Survey Drone", 12, surveyDroneOptions, false);
+        return new Enemy("Survey Drone", 9, surveyDroneOptions, false);
     }
 
     private static Enemy createStakeBot() {
@@ -22,7 +22,7 @@ public class Main {
         Intent[] trencherOptions = {
             new Intent("Wind-up", "CHARGE", 0, 0),
             new Intent("Wind-up", "CHARGE", 0, 0),
-            new Intent("Tectonic Slam", "ATTACK", 20, 0)
+            new Intent("Tectonic Slam", "ATTACK", 21, 0)
         };
         return new Enemy("The Trencher", 22, trencherOptions, true);
     }
@@ -37,16 +37,18 @@ public class Main {
 
     private static Enemy createvSiphon() {
         Intent[] vSiphonOptions = {
-            new Intent("Heat Blow", "STEAL WATER", 6, 60),
-            new Intent("Cooling", "HEAL", 10, 40)
+            new Intent("Heat Blow", "STEAL WATER", 6, 40),
+            new Intent("Cooling", "HEAL", 10, 30),
+            new Intent("Blast", "ATTACK", 9, 30)
         };
         return new Enemy("V-Siphon", 35, vSiphonOptions, false);
     }
 
     private static Enemy createFinalBoss() {
         Intent[] FinalBossOptions = {
-            new Intent("Heat Blow", "STEAL WATER", 8, 60),
-            new Intent("Cooling", "HEAL", 10, 40)
+            new Intent("Heat Blow", "STEAL WATER", 10, 40),
+            new Intent("Cooling", "HEAL", 10, 40),
+            new Intent("Shockwave", "ATTACK ALL", 8, 20)
         };
         return new Enemy("The Supreme AI", 70, FinalBossOptions, false);
     }
