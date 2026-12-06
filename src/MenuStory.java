@@ -33,6 +33,13 @@ public class MenuStory {
         System.out.flush();
     }
 
+    public static void enterContnoDelay(){
+        System.out.print("Press enter to continue...");
+        scan.nextLine();
+        System.out.print("\033[1A\033[2K");
+        System.out.flush();
+    }
+
     public static void titleText() {
         clearScreen();
         System.out.println(GREY + "   ____ ____  ____   __   __"+CYAN+"     ___    _    ____ ___ ____  " + RESET);
@@ -48,15 +55,17 @@ public class MenuStory {
     public static boolean mainMenu() {
         while (true){
             System.out.println("1) Start Game");
+            System.out.println("2) Codex");
             System.out.println("0) Quit");
             System.out.print("Choose an option: ");
-            int option = 0;
+            int option = -1;
             while (true) {
                 if (!scan.hasNextInt()) {
                     scan.nextLine();
                     System.out.println();
                     System.out.println("Invalid input.");
                     System.out.println("1) Start Game");
+                    System.out.println("2) Codex");
                     System.out.println("0) Quit");
                     System.out.print("Choose the available options: ");
                     continue;
@@ -65,12 +74,13 @@ public class MenuStory {
                 option = scan.nextInt();
                 scan.nextLine();
 
-                if (option == 0 || option == 1) {
+                if (option == 0 || option == 1 || option == 2) {
                     break;
                 }
                 System.out.println();
                 System.out.println("Invalid input.");
                 System.out.println("1) Start Game");
+                System.out.println("2) Codex");
                 System.out.println("0) Quit");
                 System.out.print("Choose the available options: ");
             }
@@ -81,7 +91,7 @@ public class MenuStory {
                 System.out.println("Farewell, until we meet again...");
                 delay();
                 return false;
-            } else {
+            } else if (option == 1){
                 System.out.println();
                 clearScreen();
                 System.out.println("Tell me, Spirit, what is your name? ");
@@ -98,6 +108,8 @@ public class MenuStory {
                 System.out.println();
                 showStory("INTRO");
                 return true;
+            } else if (option == 2){
+                showCodex();
             }
         }
     }
@@ -164,6 +176,135 @@ public class MenuStory {
         System.out.println();
         passage(Intro3());
         System.out.println();
+    }
+    public static void showCodex() {
+        while (true){
+            clearScreen();
+            int option = -1;
+            System.out.println("Codex of"+GOLD+" Desert "+CORAL+"Wildlife"+RESET);
+            System.out.println();
+            System.out.println("1) Horned Lizards");
+            System.out.println("2) Burrowing Owls");
+            System.out.println("3) Desert Bighorn Sheep");
+            System.out.println("4) Desert Tortoises");
+            System.out.println("5) Desert Pupfish");
+            System.out.println("6) Ground Squirrels");
+            System.out.println("0) Quit");
+            System.out.print("Choose an option: ");
+            if (!scan.hasNextInt()){
+                scan.nextLine();
+                System.out.println("Invalid input. Please enter a number.");
+                enterContnoDelay();
+                continue;
+            }
+            option = scan.nextInt();
+            scan.nextLine();
+            switch (option) {
+                case 1:
+                    showLizardCodex();
+                    break;
+                case 2:
+                    showOwlCodex();
+                    break;
+                case 3:
+                    showSheepCodex();
+                    break;
+                case 4:
+                    showTortoiseCodex();
+                    break;
+                case 5:
+                    showPupfishCodex();
+                    break;
+                case 6:
+                    showSquirrelCodex();
+                    break;
+                case 0:
+                    titleText();
+                    return;
+                default:
+                    System.out.println("Invalid option. Please choose a valid option.");
+                    enterContnoDelay();
+                    clearScreen();
+                    showCodex();
+            }
+        }
+    }
+    public static void showLizardCodex() {
+        clearScreen();
+        System.out.println(CORAL+"Flat-Tailed Horned Lizard (Phyrnosoma mcallii)"+RESET);
+        System.out.println("Description: A small, desert-dwelling lizard with a flat tail and horn-like projections on its head.");
+        System.out.println("Abilities: Can camouflage itself in the sand and has a venomous bite.");
+        System.out.println("Habitat: Found in arid regions of the desert, often near sandy areas.");
+        System.out.println();
+        System.out.println(GOLD + "Real-World Impact from Data Center Construction:" + RESET );
+        System.out.println("Land clearing for data center construction fragments its sandy habitat," 
+                        +" while rising ground temperatures disrupt its natural thermal balance and camouflage.");
+        System.out.println();
+        enterCont();
+    }
+    public static void showOwlCodex() {
+        clearScreen();
+        System.out.println(CORAL+"Burrowing Owl (Athene cunicularia)"+RESET);
+        System.out.println("Description: A small owl that lives in burrows in the ground, often in open landscapes.");
+        System.out.println("Abilities: Can see in low light and has a sharp talon attack.");
+        System.out.println("Habitat: Found in grasslands, deserts, and other open areas where it can dig burrows.");
+        System.out.println();
+        System.out.println(GOLD + "Real-World Impact from Data Center Construction:" + RESET );
+        System.out.println("Heavy machinery and large-scale land development destroy underground burrows and fragment "
+                        +"the open desert ecosystems these owls rely on to nest and hunt.");
+        System.out.println();
+        enterCont();
+    }
+    public static void showSheepCodex() {
+        clearScreen();
+        System.out.println(CORAL+"Desert Bighorn Sheep (Ovis canadensis nelsoni)"+RESET);
+        System.out.println("Description: A large, muscular sheep with curved horns, adapted to desert environments.");
+        System.out.println("Abilities: Can charge at enemies and has strong defensive capabilities.");
+        System.out.println("Habitat: Found in rocky desert regions, often on cliffs and steep terrain.");
+        System.out.println();
+        System.out.println(GOLD + "Real-World Impact from Data Center Construction:" + RESET );
+        System.out.println("Heavy water extraction for facility cooling depletes scarce desert waterholes, "
+                        +" while sprawling infrastructure cuts off migration routes between rocky ranges.");
+        enterCont();
+    }
+    public static void showTortoiseCodex() {
+        clearScreen();
+        System.out.println(CORAL+"Mojave Desert Tortoise (Gopherus agassizii)"+RESET);
+        System.out.println("Description: A slow-moving reptile with a hard shell, native to the Mojave Desert.");
+        System.out.println("Abilities: Can retreat into its shell for protection and has a strong bite.");
+        System.out.println("Habitat: Found in desert scrublands and sandy areas, often burrowing underground.");
+        System.out.println();
+        System.out.println(GOLD + "Real-World Impact from Data Center Construction:" + RESET );
+        System.out.println("Because it moves slowly and shelters in shallow burrows, it is highly vulnerable to "
+                        +"construction vehicles, habitat loss, and extreme surface heat.");
+        System.out.println();
+        enterCont();
+    }
+    public static void showPupfishCodex() {
+        clearScreen();
+        System.out.println(CORAL+"Desert Pupfish (Cyprinodon macularius)"+RESET);
+        System.out.println("Description: A small fish that can survive in extreme desert conditions, often in isolated pools.");
+        System.out.println("Abilities: Can survive in high salinity and temperature variations.");
+        System.out.println("Habitat: Found in desert springs, ponds, and other isolated water bodies.");
+        System.out.println();
+        System.out.println(GOLD + "Real-World Impact from Data Center Construction:" + RESET );
+        System.out.println("Pumping groundwater to cool massive AI data centers lowers water tables, " +
+                        "threatening to dry up the isolated desert springs where pupfish survive.");
+        System.out.println();
+        enterCont();
+    }
+    public static void showSquirrelCodex() {
+        clearScreen();
+        System.out.println(CORAL+"Mojave Ground Squirrel (Xerospermophilus mohavensis)"+RESET);
+        System.out.println("Description: A small rodent that lives in burrows and is active during the day.");
+        System.out.println("Abilities: Can dig quickly and has sharp teeth for defense.");
+        System.out.println("Habitat: Found in desert grasslands and scrub areas, often near burrows.");
+        System.out.println();
+        System.out.println(GOLD + "Real-World Impact from Data Center Construction:" + RESET );
+        System.out.println("Rising local temperatures and prolonged drought reduce native desert vegetation, "
+                        +"starving daytime foragers that depend on scrubland seeds and moisture.");
+        System.out.println();
+        enterCont();
     }
     public static final String[] BadEnd = {
         "Alas, the "+CORAL+"last hope of "+GOLD+"the desert"+RESET+" has fallen in battle, and now, none shall be able to halt the \nconstruction "+
