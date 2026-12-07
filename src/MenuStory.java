@@ -378,7 +378,7 @@ public class MenuStory {
     public static void showStory(String key) {
         switch (key) {
             case "INTRO":
-                // new MenuStory().intro();
+                new MenuStory().intro();
                 break;
 
             // 1. BETWEEN CAMPS
