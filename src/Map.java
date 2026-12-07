@@ -77,7 +77,7 @@ public class Map{
             System.out.println("-> (5) OASIS -> [(6) CAMP | (7) CAMP]");
             System.out.println("-> (6) CAMP -> [(7) CAMP | (8) OASIS]");
             System.out.println("-> (7) CAMP -> (9) CAMP -> (11) FINAL BOSS");
-            System.out.println("-> (8) OASIS -> (10) CAMP [detour] -> (11) FINAL BOSS");
+            System.out.println("-> (8) OASIS -> (10) CAMP -> (11) FINAL BOSS");
             System.out.println("-------------------------------------------------------------------------");
             System.out.println();
             compRate.progressRate();

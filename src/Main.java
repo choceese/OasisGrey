@@ -1,3 +1,4 @@
+import java.util.Random;
 import java.util.Scanner;
 
 public class Main {
@@ -37,16 +38,24 @@ public class Main {
 
     private static Enemy createvSiphon() {
         Intent[] vSiphonOptions = {
-            new Intent("Heat Blow", "STEAL WATER", 6, 40),
+            new Intent("Heat Blow", "DRAIN WATER", 6, 40),
             new Intent("Cooling", "HEAL", 10, 30),
             new Intent("Blast", "ATTACK", 9, 30)
         };
         return new Enemy("V-Siphon", 35, vSiphonOptions, false);
     }
 
+    private static Enemy createPileDriver() {
+        Intent[] pileDriverOptions = {
+            new Intent("Deep Drive", "MULTI-ATTACK", 4, 90),
+            new Intent("Ram", "ATTACK", 13, 10)
+        };
+        return new Enemy("Pile Driver", 40, pileDriverOptions, false);
+    }
+
     private static Enemy createFinalBoss() {
         Intent[] FinalBossOptions = {
-            new Intent("Heat Blow", "STEAL WATER", 10, 40),
+            new Intent("Heat Blow", "DRAIN WATER", 10, 40),
             new Intent("Cooling", "HEAL", 10, 40),
             new Intent("Shockwave", "ATTACK ALL", 8, 20)
         };
@@ -65,6 +74,7 @@ public class Main {
 
     public static void main(String[] args) {
         Scanner scan = new Scanner(System.in);
+        Random rnd = new Random();
 
         while (true) {
             MenuStory.titleText();
@@ -73,12 +83,17 @@ public class Main {
                 return;
             }
 
-            Animal sheep = new Animal("sheep", "Desert Bighorn Sheep", 37, 37, 7, 21);
-            Animal owl = new Animal("owl", "Burrowing Owl", 24, 24, 4, 20);
-            Animal lizard = new Animal("lizard", "Flat-Tailed Horned Lizard", 28, 28, 3, 15);
+            Animal sheep = new Animal("sheep", "Desert Bighorn Sheep", 37, 7, 21, false);
+            Animal owl = new Animal("owl", "Burrowing Owl", 24, 4, 20, false);
+            Animal lizard = new Animal("lizard", "Horned Lizard", 28, 3, 15, false);
+            Animal tortoise = new Animal("tortoise", "Desert Tortoise", 37, 4, 14, false);
+            Animal pupfish = new Animal("pupfish", "Desert Pupfish", 22, 3, 10, false);
+            Animal squirrel = new Animal("squirrel", "Ground Squirrel", 28, 3, 4, false);
 
             Animal[] party = new Animal[6];
-            party[0] = lizard;
+            Animal[] starterPool = {owl, tortoise, sheep};
+            int roll = rnd.nextInt(starterPool.length);
+            party[0] = starterPool[roll];
 
             Water mizu = new Water(30);
             DataCenter compRate = new DataCenter(100);
@@ -99,7 +114,7 @@ public class Main {
                             a.heal(10);
                         }
                     }
-                    mizu.restoreWater();
+                    mizu.restoreWater(5);
                     compRate.addCompletion(15);
                     System.out.println("But be warned, progress rate has been increased by 15%");
                     System.out.println();
@@ -110,20 +125,21 @@ public class Main {
                         break;
                     }
                     if (current.id == 2) {
-                        addToParty(party, sheep);
-                        MenuStory.showStory("JOIN_SHEEP");
-                    } 
+                        if (addToParty(party, sheep)) {
+                            MenuStory.showStory("JOIN_SHEEP");
+                        }
+                    }
                 } else if ("CAMP".equals(current.nodeType)) {
                     Enemy[] campEnemies;
                     boolean isFinalBoss = false;
                     if (current.id == 1) {
-                        campEnemies = new Enemy[] { createStakeBot(), createSurveyDrone() };
+                        campEnemies = new Enemy[] { createStakeBot(), createStakeBot() };
                     } else if (current.id == 3 || current.id == 4) {
-                        campEnemies = new Enemy[] { createStakeBot(), createTrencher() };
+                        campEnemies = new Enemy[] { createStakeBot(), createTrencher(), createTrencher() };
                     } else if (current.id == 6) {
-                        campEnemies = new Enemy[] { createvSiphon(), createDroneAid() };
+                        campEnemies = new Enemy[] { createvSiphon(), createDroneAid(), createDroneAid(), createvSiphon() };
                     } else if (current.id == 7) {
-                        campEnemies = new Enemy[] { createvSiphon(), createDroneAid(), createSurveyDrone() };
+                        campEnemies = new Enemy[] { createSurveyDrone(), createSurveyDrone(), createSurveyDrone(), createSurveyDrone(), createSurveyDrone(), createPileDriver() };
                     } else if (current.id == 9) {
                         campEnemies = new Enemy[] { createTrencher(), createTrencher(), createDroneAid() };
                     } else {
@@ -136,7 +152,7 @@ public class Main {
                     if (battle.isPartyDefeated()) {
                         sessionEnded = true;
                         break;
-                    } 
+                    }
                     if (compRate.getCompletionRate() >= 100) {
                         MenuStory.showStory("BAD_END100");
                         sessionEnded = true;
@@ -144,20 +160,40 @@ public class Main {
                     }
 
                     if (current.id == 1) {
-                        addToParty(party, owl);
-                        MenuStory.showStory("JOIN_OWL");
+                        if (addToParty(party, owl)) {
+                            MenuStory.showStory("JOIN_OWL");
+                        }
                         MenuStory.showStory("CAMP_1_CLEAR");
                     } else if (current.id == 3 || current.id == 4) {
-                        // addToParty(party, tortoise);
-                        MenuStory.showStory("JOIN_TORTOISE");
+                        if (addToParty(party, tortoise)) {
+                            MenuStory.showStory("JOIN_TORTOISE");
+                        }
+                        MenuStory.showStory("CAMP_MID_CLEAR");
+                    } else if (current.id == 6) {
+                        if (addToParty(party, squirrel)) {
+                            MenuStory.showStory("JOIN_SQUIRREL");
+                        }
+                        MenuStory.showStory("CAMP_MID_CLEAR");
+                    } else if (current.id == 7) {
+                        if (addToParty(party, lizard)) {
+                            MenuStory.showStory("JOIN_LIZARD");
+                        }
+                        MenuStory.showStory("CAMP_MID_CLEAR");
+                    } else if (current.id == 9) {
+                        if (addToParty(party, sheep)) {
+                            MenuStory.showStory("JOIN_SHEEP");
+                        }
                         MenuStory.showStory("CAMP_MID_CLEAR");
                     } else {
+                        if (addToParty(party, pupfish)) {
+                            MenuStory.showStory("JOIN_PUPFISH");
+                        }
                         MenuStory.showStory("CAMP_MID_CLEAR");
                     }
                 } else if ("FINAL BOSS".equals(current.nodeType)) {
                     boolean isFinalBoss = true;
                     MenuStory.showStory("APPROACH_BOSS");
-                    Enemy[] bossGang = new Enemy[] {createvSiphon(), createFinalBoss(), createTrencher()};
+                    Enemy[] bossGang = new Enemy[] { createvSiphon(), createFinalBoss(), createTrencher() };
                     Battle bossBattle = new Battle(party, bossGang, mizu, scan, compRate, isFinalBoss);
                     bossBattle.run();
 
@@ -170,5 +206,4 @@ public class Main {
             }
         }
     }
-}       
-
+}

@@ -1,5 +1,3 @@
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -11,6 +9,8 @@ public class Battle {
     private int turnCounter = 1;
     private boolean[] hasActed;
     private boolean isFinalBoss;
+    private final String PAD = "%-25s";
+    private final int PADint = 25;
     public static final String CYAN= "\u001B[38;5;117m";
     public static final String RESET = "\u001B[0m";
     public static final String GOLD = "\u001B[38;5;222m";
@@ -52,6 +52,21 @@ public class Battle {
         return true;
             
     } 
+    public static void clearScreen() { //helper method
+        System.out.print("\033[H\033[2J\033[3J");
+        System.out.flush();
+    }
+    public void pause(int miliseconds) { //helper method
+        try {
+            Thread.sleep(miliseconds);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+    public void redraw() { //helper method
+        clearScreen();
+        showBattleState();
+    }
     public Animal pickTargetAnimal() {
         int livingCount = 0;
         for (Animal a : party) {
@@ -63,7 +78,13 @@ public class Battle {
         if (livingCount == 0) {
             return null;
         }
-
+        for (Animal face : party) {
+            if (face != null && !face.isKnockedOut()) {
+                if (face.getAttractStatus()) {
+                    return face;
+                }
+            }
+        }
         int chosen = rand.nextInt(livingCount);
 
         int seen = 0;
@@ -84,7 +105,7 @@ public class Battle {
             }
         }
     }
-    public int readNumber(int limit) {
+    public int readNumber(int limit) { //probably not needed
         while (true) {
             if (!scan.hasNextInt()) {
                 System.out.println("Invalid input. Please enter a number.");
@@ -100,151 +121,110 @@ public class Battle {
             return choice;
         }
     }
-    public Enemy chooseEnemyTarget() {
-        boolean hasLivingEnemy = false;
-        List<Enemy> selectEnemies = new ArrayList<>();
-        for (Enemy enemy : enemies) {
-            if (enemy != null && !enemy.isKnockedOut()) {
-                hasLivingEnemy = true;
-                break;
+    public Animal convertNumberToAnimal(Scanner numberScan) { //remember to consume invalid input
+        if (numberScan.hasNextInt()) {
+            int index = numberScan.nextInt() - 1;
+            if (index >= 0 && index < party.length) {
+                Animal a = party[index];
+                if (a != null && !a.isKnockedOut()) {
+                    return a;
+                }
             }
         }
-        if (hasLivingEnemy == false) {
-            return null;
-        }
-        System.out.println(" ");
-        for (int i = 0; i < enemies.length; i++) {
-            if (enemies[i] != null && !enemies[i].isKnockedOut()) {
-                selectEnemies.add(enemies[i]);
-                Intent intent = enemies[i].getCurrentIntent();
-                String intentText = (intent != null) ? " [" + intent.type + "]" : "";
-                System.out.println(selectEnemies.size() + ") " + GREY + enemies[i].getName() + RESET
-                + PURPLE + " (" + enemies[i].getHP() + "/" + enemies[i].getMaxHp() + ")" + RESET
-                + CYAN + intentText + RESET);
-            }
-        }
-        if (selectEnemies.isEmpty()) {
-            return null;
-        }
-        System.out.println("Choose target (number).");
-        while (true) {
-            int choice = readNumber(selectEnemies.size());
-            if (selectEnemies.get(choice - 1) != null && !selectEnemies.get(choice - 1).isKnockedOut()) {
-                MenuStory.clearScreen();
-                return selectEnemies.get(choice - 1);
-            } else {
-                System.out.println("That target is already defeated. Choose another.");
-            }
-        }
+        return null;
     }
-    public Animal chooseAllyTarget() {
-        List<Animal> selectAllies = new ArrayList<>();
-        System.out.println(" ");
-        for (int i = 0; i < party.length; i++) {
-            if (party[i] != null && !party[i].isKnockedOut()) {
-                selectAllies.add(party[i]);
-                System.out.println((i + 1) + ") " + ORANGE+party[i].getName()+RESET + CORAL+" (" + party[i].getHP() + "/" + party[i].getMaxHp() + ")"+RESET);
+
+    public Enemy convertLetterToEnemy(Scanner letterScan) { //remember to consume invalid input
+        if (letterScan.hasNext("[a-zA-Z]")) {
+            char c = Character.toUpperCase(letterScan.next().charAt(0));
+            int index = c - 'A';
+            if (index >= 0 && index < enemies.length) {
+                Enemy e = enemies[index];
+                if (e != null && !e.isKnockedOut()) {
+                    return e;
+                }
             }
         }
-        while (true) {
-        System.out.println("Choose target (number).");
-        
-            int choice = readNumber(selectAllies.size());
-            
-            if (selectAllies.get(choice - 1) != null && !selectAllies.get(choice - 1).isKnockedOut()) {
-                MenuStory.clearScreen();
-                return selectAllies.get(choice - 1);
-            } else {
-                System.out.println("That ally is knocked out. Choose another.");
-            }
-        }
-        
+        return null;
     }
-    public record animalAndEnemy(Animal a, Enemy e) {}
-    public animalAndEnemy chooseEitherTarget() {
-        System.out.println(" ");
-        int i = 0;
-        List<Animal> selectAnimals = new ArrayList<>();
-        List<Enemy> selectEnemies = new ArrayList<>();
-        System.out.println("\nAllies: ");
-        for (Animal a : party) {
-            if (a != null && !a.isKnockedOut()) {
-                System.out.println((i + 1) + ") " + ORANGE+a.getName()+RESET + CORAL+" (" + a.getHP() + "/" + a.getMaxHp() + ")"+RESET);
-                selectAnimals.add(a);
-                i++;
-            }
-        }
-        System.out.println("\nEnemies: ");
-        for (Enemy e : enemies) {
-            if (e != null && !e.isKnockedOut()) {
-                Intent intent = e.getCurrentIntent();
-                String intentText = (intent != null) ? " [" + intent.type + "]" : "";
-                System.out.println((i + 1) + ") " + GREY+e.getName()+RESET + PURPLE+" (" + e.getHP() + "/" + e.getMaxHp() + ")"+RESET + CYAN + intentText + RESET);
-                selectEnemies.add(e);
-                i++;
-            }
-        }
-        if (i == 0) {
-            System.out.println("No valid targets available.");
-            return new animalAndEnemy(null, null);
-        }
-        while (true) {
-            System.out.print("Choose target (number): ");
-            int choice = readNumber(i);
-            MenuStory.clearScreen();
-            if (choice > 0 && choice <= selectAnimals.size()) {
-                return new animalAndEnemy(selectAnimals.get(choice - 1), null);
-            }
-            else {
-                return new animalAndEnemy(null, selectEnemies.get(choice - (selectAnimals.size()) - 1));
-            }
-        }
-    }
+    
     public void ourChoicesPrint(Animal a) {
         if (a.getLabel().equals("sheep")) {
             System.out.println(" ");
             System.out.println("(1) Head Ram: deal " + a.getBasic() + " damage to an enemy.");
             System.out.println("(2) Cliff Charge "+CYAN+"(needs 3 water)"+RESET+": deal " + a.getSpecial() + " damage to an enemy with full health");
-            showWaterBar();
         }
         else if (a.getLabel().equals("owl")) {
             System.out.println(" ");
             System.out.println("(1) Warning Hoot: heal " + a.getBasic() + " health OR do " + a.getBasic() + " damage.");
             System.out.println("(2) Burrow Shelter "+CYAN+"(needs 3 water) "+RESET+": heal " + a.getSpecial() + " HP to an ally with less than half HP");
-            showWaterBar();
         }
         else if (a.getLabel().equals("lizard")) {
             System.out.println(" ");
             System.out.println("(1) Sand Spray: deal " + a.getBasic() + " damage to ALL enemies.");
             System.out.println("(2) Ambush "+CYAN+"(needs 2 water) "+RESET+": do " + a.getSpecial() + " damage to an enemy who is NOT attacking.");
-            showWaterBar();
+            System.out.println("*Enemies with the 'MULTI-ATTACK' and 'ATTACK ALL' intent are also considered attacking.");
+        }
+        else if (a.getLabel().equals("tortoise")) {
+            System.out.println("");
+            System.out.println("(1) Shell Bash: block " + a.getBasic() + "damage OR do " + a.getBasic() + " damage.");
+            System.out.println("(2) Hunker Down " +CYAN+ "(needs 4 water) " +RESET+ ": Gain 14 block. ALL enemy attacks go to this animal.");
+        }
+        else if (a.getLabel().equals("squirrel")) {
+            System.out.println("");
+            System.out.println("(1) Nibble: deal " + a.getBasic() + " damage.");
+            System.out.println("(2) Seed Storm: " +CYAN+ "(needs 5 water) " +RESET+ ": deal " + a.getSpecial() + " damage X times (" +turnCounter+ " time(s)). X increases by 1 every turn.");
+        }
+        else if (a.getLabel().equals("pupfish")) {
+            System.out.println("");
+            System.out.println("(1) Hydrokinesis: Freeze 3 water OR deal " + a.getBasic() + " damage.");
+            System.out.println("(2) Flash Flood: " +CYAN+ "(needs 4 water) " +RESET+ ": deal " + a.getSpecial() + " damage to ALL enemies IF there are three or more enemies.");
         }
     }
     public boolean everythingAboutBasic(Animal a) {
         int value = a.getBasic();
-        if (a.getLabel().equals("sheep")) {
-            Enemy e = chooseEnemyTarget();
+        String label = a.getLabel();
+        if (label.equals("sheep") || label.equals("squirrel")) {
+            System.out.println("Choose enemy target (A-F)");
+            Enemy e = convertLetterToEnemy(scan);
             if (e == null) {
                 System.out.println("No enemies in sight.");
                 return false;
             }
             e.takeDamage(value);
         }
-        else if (a.getLabel().equals("owl")) {
-            animalAndEnemy target = chooseEitherTarget();
-            if (target.a == null) {
-                if (target.e == null){
-                    System.out.println("No enemies in sight.");
+        else if (label.equals("owl") || label.equals("tortoise") || label.equals("pupfish")) {
+            System.out.println("Choose Ally (1-6) or Enemy (A-F) target.");
+            if (scan.hasNext("[a-zA-Z]")) {
+                Enemy eTarget = convertLetterToEnemy(scan);
+                if (eTarget == null) {
+                    scan.next(); //DON'T TOUCH THIS LINE
+                    System.out.println("No enemies there.");
                     return false;
                 }
-                target.e.takeDamage(value);
+                eTarget.takeDamage(value);
+            }
+            else if (scan.hasNextInt()) {
+                Animal aTarget = convertNumberToAnimal(scan);
+                if (aTarget == null) {
+                    scan.next(); //DON'T TOUCH THIS LINE
+                    System.out.println("No allies in sight.");
+                    return false;
+                }
+                if (label.equals("owl")) {
+                    aTarget.heal(value);
+                }
+                else if (label.equals("tortoise")) {
+                    aTarget.gainBlock(value);
+                }
+                else if (label.equals("pupfish")) {
+                    mizu.gainFreeze(value);
+                }
             }
             else {
-                if (target.a.getHP() == target.a.getMaxHp()){
-                    System.out.println("Warning Hoot failed: ally already has full HP.");
-                    return false;
-                }
-                target.a.heal(value);
+                System.out.println("Invalid input. Please enter a valid target.");
+                scan.next(); 
+                return false;
             }
         }
         else if (a.getLabel().equals("lizard")) {
@@ -265,19 +245,6 @@ public class Battle {
                 }
             }
         }
-        else if (a.getLabel().equals("tortoise")) {
-            animalAndEnemy target = chooseEitherTarget();
-            if (target.a == null) {
-                if (target.e==null){
-                    System.out.println("No enemies in sight.");
-                    return false;
-                }
-                target.e.takeDamage(value);
-            }
-            else {
-                target.a.gainBlock(value);
-            }
-        }
         System.out.println();
         return true;
     }
@@ -289,8 +256,10 @@ public class Battle {
                     System.out.println("Cliff Charge failed: not enough Water (needs 3).");
                     return false;
                 }
-                Enemy e = chooseEnemyTarget();
+                System.out.println("Choose enemy target (A-F)");
+                Enemy e = convertLetterToEnemy(scan);
                 if (e == null){
+                    scan.next();
                     System.out.println("No enemies in sight.");
                     return false;
                 }
@@ -308,7 +277,13 @@ public class Battle {
                     System.out.println("Burrow Shelter failed: not enough Water (needs 3).");
                     return false;
                 }
-                Animal healTarget = chooseAllyTarget();
+                System.out.println("Choose Ally target (1-6).");
+                Animal healTarget = convertNumberToAnimal(scan);
+                if (healTarget == null) {
+                    scan.next();
+                    System.out.println("No allies there.");
+                    return false;
+                }
                 if (healTarget.getHP() <= healTarget.getMaxHp() / 2) {
                     healTarget.heal(value);
                     mizu.takeEvaporate(3);
@@ -329,8 +304,8 @@ public class Battle {
                     System.out.println("Special failed: need at least 3 active enemies.");
                     return false;
                 }
-                if (mizu.getWater() < 3) {
-                    System.out.println("Special failed: not enough Water (needs 3).");
+                if (mizu.getWater() < 4) {
+                    System.out.println("Special failed: not enough Water (needs 4).");
                     return false;
                 }
                 boolean hasEnemy = false;
@@ -349,7 +324,7 @@ public class Battle {
                         e.takeDamage(value);
                     }
                 }
-                mizu.takeEvaporate(3);
+                mizu.takeEvaporate(4);
                 return true;
             }
             else if (a.getLabel().equals("lizard")) {
@@ -357,25 +332,61 @@ public class Battle {
                     System.out.println("Ambush failed: not enough Water (needs 2).");
                     return false;
                 }
-                Enemy e = chooseEnemyTarget();
+                System.out.println("Choose enemy target (A-F).");
+                Enemy e = convertLetterToEnemy(scan);
                 if (e == null){
+                    scan.next();
                     System.out.println("No enemies in sight.");
                     return false;
                 }
                 String actionLabel = e.getCurrentIntent().type;
-                if (!actionLabel.equals("ATTACK")) {
+                if (!actionLabel.equals("ATTACK") && !actionLabel.equals("MULTI-ATTACK") && !actionLabel.equals("ATTACK ALL")) {
                     e.takeDamage(value);
                     mizu.takeEvaporate(2);
                     return true;
                 } else {
-                    System.out.println("Ambush failed: target is planning to ATTACK.");
+                    System.out.println("Ambush failed: target is planning to attack.");
                     return false;
                 }
+            }
+            else if (a.getLabel().equals("tortoise")) {
+                if (mizu.getWater() < 4) {
+                    System.out.println("Hunker Down failed: not enough water.");
+                    return false;
+                }
+                a.gainAttract();
+                a.gainBlock(value);
+                mizu.takeEvaporate(3);
+                return true;
+            }
+            else if (a.getLabel().equals("squirrel")) {
+                if (mizu.getWater() < 5) {
+                    System.out.println("Seed Storm failed: not enough water.");
+                    return false;
+                }
+                System.out.println("Choose enemy that you hate (A-F)");
+                Enemy e = convertLetterToEnemy(scan);
+                if (e == null) {
+                    scan.next();
+                    System.out.println("Nobody there.");
+                    return false;
+                }
+                System.out.println(a.getLabel() + " is unleashing Seed Storm!");
+                for (int i = 0; i < turnCounter; i++) {
+                    if (i == 3) {
+                        redraw();
+                    }
+                    e.takeDamage(value);
+                    System.out.println(e.getName() + " is hit by a seed and takes " + value + " damage!");
+                    pause(500);
+                }
+                mizu.takeEvaporate(5);
+                return true;
             }
             return false;
         }
 
-    public void printPartyChoices() {
+    /*public void printPartyChoices() {
         System.out.println(" ");
         for (int i = 0; i < party.length; i++) {
             if (party[i] != null && !party[i].isKnockedOut()) {
@@ -386,7 +397,7 @@ public class Battle {
                 + GOLD + animalBlock + RESET + animalActed);
             }
         }
-    }
+    }*/
     public void showWaterBar() {
         int waterCount = mizu.getWater()/5;
         int filledWater = mizu.getMaxWater()/5-mizu.getWater()/5;
@@ -396,67 +407,138 @@ public class Battle {
         System.out.println();
     }
     public void showBattleState() {
-        System.out.println();
-        System.out.println();
+        System.out.println("\n");
         compRate.progressRate();
-        System.out.println(">>>>> TURN " + CYAN+ turnCounter +RESET + " <<<<<");
-        System.out.println();
-        int barLength = 0;
-        for (int i = 0; i < enemies.length; i++) {
-            if (enemies[i] != null && enemies[i].isKnockedOut()) {
-                String dead = "(dead)";
-                System.out.printf("%-32s", dead);
-            }
-            if (enemies[i] != null && !enemies[i].isKnockedOut()) {
-                String enemyName = enemies[i].getName();
-                String enemyHP = " (" + enemies[i].getHP() + "/" + enemies[i].getMaxHp() + ")";
-                int statsPad = 32 - (enemyName.length() + enemyHP.length());
-                System.out.print(GREY + enemyName + RESET + PURPLE + enemyHP + RESET + " ".repeat(Math.max(0, statsPad)));
-            }
-            barLength += 32;
-        }
+        System.out.println(">>>>> TURN " + CYAN + turnCounter + RESET + " <<<<<\n");
+
+        printEnemyIntents();
+        printEnemyNames();
+        printEnemyHPs();
+        printEnemyBlocks();
         
-        System.out.println(" ");
-        for (int i = 0; i < enemies.length; i++) {
-            if (enemies[i] != null && !enemies[i].isKnockedOut()) {
-                String enemyBlock = (enemies[i].getBlock() > 0) ? "[Block: " + enemies[i].getBlock() + "] " : "";
-                System.out.print(PINK);
-                System.out.printf("%-32s", enemyBlock);
+        int barLength = enemies.length * PADint;
+        System.out.println("\n" + "=".repeat(Math.max(0, barLength)) + "\n");
+        
+        showWaterBar();
+        System.out.println();
+        System.out.println();
+
+        printAnimalNames();
+        printAnimalHPs();
+        printAnimalBlocks();
+    }
+
+    private void printEnemyNames() {
+        char letter = 'A';
+        for (Enemy enemy : enemies) {
+            if (enemy == null) {
+                System.out.printf(PAD, " ");
+            } else if (enemy.isKnockedOut()) {
+                System.out.printf(PAD, "(dead)");
+            } else {
+                System.out.print(GREY);
+                System.out.printf(PAD, letter +") "+ enemy.getName());
+                System.out.print(RESET);
+            }
+            letter++;
+        }
+        System.out.println();
+    }
+
+    private void printEnemyHPs() {
+        for (Enemy enemy : enemies) {
+            if (enemy != null && !enemy.isKnockedOut()) {
+                String hp = "HP: (" + enemy.getHP() + "/" + enemy.getMaxHp() + ")";
+                System.out.print(PURPLE);
+                System.out.printf(PAD, hp);
                 System.out.print(RESET);
             } else {
-                System.out.printf("%-32s", " ");
+                System.out.printf(PAD, " ");
             }
         }
-        System.out.println(" ");
-        for (int i = 0; i < enemies.length; i++) {
-            if (enemies[i] != null && enemies[i].isKnockedOut()) {
-                System.out.printf("%-32s", " ");
-            }
-            if (enemies[i] != null && !enemies[i].isKnockedOut()) {
-                Intent intent = enemies[i].getCurrentIntent();
-                String declaration = "[Is planning to " + intent.type + "]";
-                System.out.printf("%-32s", declaration);
+        System.out.println();
+    }
+
+    private void printEnemyBlocks() {
+        for (Enemy enemy : enemies) {
+            if (enemy != null && !enemy.isKnockedOut() && enemy.getBlock() > 0) {
+                String blockText = "[Block: " + enemy.getBlock() + "]";
+                System.out.print(PINK);
+                System.out.printf(PAD, blockText);
+                System.out.print(RESET);
+            } else {
+                System.out.printf(PAD, " ");
             }
         }
-        System.out.println(" ");
-        
-        System.out.println(" ");
-        System.out.println("=".repeat(Math.max(0, barLength)));
-        System.out.println("   ");
-        showWaterBar();
+        System.out.println();
+    }
+
+    private void printEnemyIntents() {
+        for (Enemy enemy : enemies) {
+            if (enemy != null && !enemy.isKnockedOut()) {
+                String intentText = "[Will " + enemy.getCurrentIntent().type + "]";
+                System.out.printf(PAD, intentText);
+            } else {
+                System.out.printf(PAD, " ");
+            }
+        }
+        System.out.println();
+    }
+
+    private void printAnimalNames() {
+        int i = 1;
+        for (Animal a : party) {
+            if (a == null) {
+                System.out.printf(PAD, " ");
+            } else if (a.isKnockedOut()) {
+                System.out.printf(PAD, "(dead)");
+            } else {
+                System.out.print(GOLD);
+                System.out.printf(PAD, i +") "+ a.getName());
+                System.out.print(RESET);
+            }
+            i++;
+        }
+        System.out.println();
+    }
+    private void printAnimalHPs() {
+        for (Animal a : party) {
+            if (a != null && !a.isKnockedOut()) {
+                String hp = "HP: (" + a.getHP() + "/" + a.getMaxHp() + ")";
+                System.out.print(ORANGE);
+                System.out.printf(PAD, hp);
+                System.out.print(RESET);
+            } else {
+                System.out.printf(PAD, " ");
+            }
+        }
+        System.out.println();
+    }
+    private void printAnimalBlocks() {
+        for (Animal a : party) {
+            if (a != null && !a.isKnockedOut() && a.getBlock() > 0) {
+                String blockText = "[Block: " + a.getBlock() + "]";
+                System.out.print(PINK);
+                System.out.printf(PAD, blockText);
+                System.out.print(RESET);
+            } else {
+                System.out.printf(PAD, " ");
+            }
+        }
+        System.out.println();
     }
     public void individualAnimalTurn(Animal a) {
         boolean checkWhileExecuteBasic = false;
         boolean checkWhileExecuteSuper = false;
         System.out.println(" ");
         System.out.println(" ");
-        MenuStory.clearScreen();
+        redraw();
         System.out.println("It's " + ORANGE+a.getName()+RESET + "'s turn");
         do {
         ourChoicesPrint(a);
         System.out.println(" ");
         System.out.println("Pick an option (number).");
-        int choiceInput = readNumber(2);
+        int choiceInput = readNumber(2); //one of TWO methods using readNumber
         
         
         if (choiceInput == 1) {
@@ -477,10 +559,9 @@ public class Battle {
             if (party[i] == null || party[i].isKnockedOut()) {
                 continue;
             }
-            printPartyChoices();
             System.out.println("Choose animal to act. (number).");
             while (true) {
-                int choice = readNumber(party.length);
+                int choice = readNumber(party.length); //two of TWO methods using readNumber
                 Animal selected = party[choice - 1];
                 if (selected == null || selected.isKnockedOut()) {
                     System.out.println("That animal is knocked out or unavailable. Pick another.");
@@ -491,6 +572,7 @@ public class Battle {
                 }
                 individualAnimalTurn(selected);
                 hasActed[choice - 1] = true;
+                redraw();
                 if (areEnemiesDefeated()) {
                     return;
                 }
@@ -500,6 +582,21 @@ public class Battle {
     }
     public void endRound() {
         turnCounter++;
+        for (Animal a : party) {
+            if (a != null && !a.isKnockedOut()) {
+                a.resetMark();
+            }
+        }
+        for (Animal a : party) {
+            if (a != null && !a.isKnockedOut()) {
+                a.resetBlock();
+            }
+        }
+        for (Animal a : party) {
+            if (a != null && !a.isKnockedOut()) {
+                a.resetAttract();
+            }
+        }
     }
         
     
@@ -509,36 +606,56 @@ public class Battle {
         if (intent.type.equals("ATTACK")) {
             Animal target = pickTargetAnimal();
             if (target != null) {
+                redraw();
                 target.takeDamage(intent.value);
                 System.out.println(e.getName() + " uses " + intent.label
                     + " on " + target.getName() + " for " + intent.value);
+                pause(1500);
             }
         } 
         else if (intent.type.equals("ATTACK ALL")){
             for (Animal a : party) {
                 if (a != null && !a.isKnockedOut()) {
                     a.takeDamage(intent.value);
+                    pause(2000);
                 }
             }
             System.out.println(e.getName() + " uses " + intent.label
-            + " on all allies for " + intent.value);
+            + " on EVERY ANIMAL for " + intent.value);
         }
-        else if (intent.type.equals("STEAL WATER")) {
+        else if (intent.type.equals("MULTI-ATTACK")) {
+            Animal target = pickTargetAnimal();
+            if (target != null) {
+                for(int i = 0; i < 3; i++) {
+                    target.takeDamage(intent.value);
+                    System.out.println(e.getName() + " uses " + intent.label
+                    + " on " + target.getName() + " for " + intent.value);
+                    pause(800);
+                }
+                pause(1000);
+                
+            }
+        }
+        else if (intent.type.equals("DRAIN WATER")) {
             mizu.takeEvaporate(intent.value);
             System.out.println(e.getName() + " uses " + intent.label
                 + " and steals " + intent.value + " Water");
+            pause(1500);
         }
         else if (intent.type.equals("HEAL")) {
             e.heal(intent.value);
             System.out.println(e.getName() + " uses " + intent.label + " and heals " + intent.value + " HP");
+            pause(1500);
         } 
         else if (intent.type.equals("CHARGE")) {
             System.out.println(e.getName() + " uses " + intent.label);
+            pause(1500);
         }
         else if (intent.type.equals("BLOCK")) {
             e.gainBlock(intent.value);
             System.out.println(e.getName() + " uses " + intent.label
                 + " and gains " + intent.value + " Block");
+            pause(1500);
 
         } 
         else if (intent.type.equals("DEBUFF")) {
@@ -547,6 +664,7 @@ public class Battle {
                 target.mark(intent.value);
                 System.out.println(e.getName() + " uses " + intent.label
                     + " on " + target.getName());
+                pause(1500);
             }
         }
     }
@@ -573,6 +691,7 @@ public class Battle {
                 break;
             }
             System.out.println("");
+            redraw();
             enemyPhase();
             System.out.println("");
             if (areEnemiesDefeated()){
@@ -581,7 +700,7 @@ public class Battle {
             } else {
                 System.out.println("Press enter to continue...");
                 scan.nextLine();
-                MenuStory.clearScreen();
+                redraw();
             }
             endRound();
         }

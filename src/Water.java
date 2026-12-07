@@ -1,6 +1,7 @@
 public class Water {
     private int waterMaxHp;
     private int waterHp;
+    private int freeze;
 
     public Water (int waterMaxHp) {
         this.waterMaxHp = waterMaxHp;
@@ -8,13 +9,22 @@ public class Water {
     }
 
     public void takeEvaporate(int damage) {
-        waterHp -= damage;
-        if (waterHp < 0) {
-            waterHp = 0;
-        }
+        int absorbed = Math.min(freeze, damage);
+        freeze -= absorbed;
+        damage -= absorbed;
+        waterHp = Math.max(0, waterHp - damage);
     }
-    public void restoreWater(){
-        waterHp = waterMaxHp;
+    public void gainFreeze(int freezeAmount) {
+        freeze += freezeAmount;
+    }
+    public void resetFreeze() {
+        freeze = 0;
+    }
+    public void restoreWater(int heal) {
+        waterHp += heal;
+        if (waterHp > waterMaxHp) {
+            waterHp = waterMaxHp;
+        }
     }
     public int getWater() {
         return waterHp;
@@ -23,3 +33,4 @@ public class Water {
         return waterMaxHp;
     }
 }
+
