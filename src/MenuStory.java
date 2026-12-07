@@ -21,16 +21,13 @@ public class MenuStory {
         }
     }
     public static void enterCont(){
-        delay();
+        try {
+            Thread.sleep(2500);
+            System.out.println("");
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
         System.out.print("Press enter to continue...");
-        scan.nextLine();
-        System.out.print("\033[1A\033[2K");
-        System.out.flush();
-    }
-
-    public static void enterReturn(){
-        delay();
-        System.out.print("Press enter to return...");
         scan.nextLine();
         System.out.print("\033[1A\033[2K");
         System.out.flush();
@@ -239,7 +236,7 @@ public class MenuStory {
         System.out.println("Land clearing for data center construction fragments its sandy habitat," 
                         +" while rising ground \ntemperatures disrupt its natural thermal balance and camouflage.");
         System.out.println();
-        enterReturn();
+        enterCont();
     }
     public static void showOwlCodex() {
         clearScreen();
@@ -252,7 +249,7 @@ public class MenuStory {
         System.out.println("Heavy machinery and large-scale land development destroy underground burrows and fragment "
                         +"\nthe open desert ecosystems these owls rely on to nest and hunt.");
         System.out.println();
-        enterReturn();
+        enterCont();
     }
     public static void showSheepCodex() {
         clearScreen();
@@ -264,7 +261,7 @@ public class MenuStory {
         System.out.println(GOLD + "Real-World Impact from Data Center Construction:" + RESET );
         System.out.println("Heavy water extraction for facility cooling depletes scarce desert waterholes, "
                         +"while \nsprawling infrastructure cuts off migration routes between rocky ranges.");
-        enterReturn();
+        enterCont();
     }
     public static void showTortoiseCodex() {
         clearScreen();
@@ -277,7 +274,7 @@ public class MenuStory {
         System.out.println("Because it moves slowly and shelters in shallow burrows, it is highly vulnerable to "
                         +"\nconstruction vehicles, habitat loss, and extreme surface heat.");
         System.out.println();
-        enterReturn();
+        enterCont();
     }
     public static void showPupfishCodex() {
         clearScreen();
@@ -290,7 +287,7 @@ public class MenuStory {
         System.out.println("Pumping groundwater to cool massive AI data centers lowers water tables, " +
                         "threatening to dry up the \nisolated desert springs where pupfish survive.");
         System.out.println();
-        enterReturn();
+        enterCont();
     }
     public static void showSquirrelCodex() {
         clearScreen();
@@ -303,7 +300,7 @@ public class MenuStory {
         System.out.println("Rising local temperatures and prolonged drought reduce native desert vegetation, "
                         +"\nstarving daytime foragers that depend on scrubland seeds and moisture.");
         System.out.println();
-        enterReturn();
+        enterCont();
     }
     public static void showSDGRelation() {
         clearScreen();
@@ -321,7 +318,7 @@ public class MenuStory {
         System.out.println("Site clearing, heavy machinery, and infrastructure sprawl fragment desert habitats "
                 + "and \ndisrupt wildlife movement and survival.");
         System.out.println();
-        enterReturn();
+        enterCont();
     }
     public static final String[] BadEnd = {
         "Alas, the "+CORAL+"last hope of "+GOLD+"the desert"+RESET+" has fallen in battle, and now, none shall be able to halt the \nconstruction "+
@@ -443,7 +440,7 @@ public class MenuStory {
                     "\nto defend the " + CYAN + "waters" + RESET + " that sustain its kind."
                 });
                 break;
-
+                
             case "JOIN_LIZARD":
                 passage(new String[] {
                     "\nSkittering across the warm sand with scales blended into the dunes, a " + CORAL + "Flat-Tailed Horned Lizard" + RESET + " " +

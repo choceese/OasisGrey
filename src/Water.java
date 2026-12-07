@@ -32,5 +32,8 @@ public class Water {
     public int getMaxWater() {
         return waterMaxHp;
     }
+    public int getFreeze() {
+        return freeze;
+    }
 }
 

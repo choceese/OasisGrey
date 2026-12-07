@@ -8,9 +8,9 @@ public class Animal {
     private int basicDamage;
     private int specialValue;
     private boolean isAttractive;
-    private int seeds;
+    private String joinText;
 
-    Animal (String label, String name, int maxHP, int basicDamage, int specialValue, boolean isAttractive) { 
+    Animal (String label, String name, int maxHP, int basicDamage, int specialValue, boolean isAttractive, String joinText) { 
         this.label = label;
         this.name = name;
         this.hp = maxHP;
@@ -18,6 +18,7 @@ public class Animal {
         this.basicDamage = basicDamage;
         this.specialValue = specialValue;
         this.isAttractive = isAttractive;
+        this.joinText = joinText;
     }
     public void describe () {
         System.out.println(label);
@@ -46,15 +47,20 @@ public class Animal {
     }
     public void gainBlock(int blockAmount) {
         block += blockAmount;
+        System.out.println(name + " received " + blockAmount + " block!");
     }
     public void resetBlock() {
         block = 0;
     }
     public void gainAttract() {
         isAttractive = true;
+        System.out.println(name + " stands between the enemies and our allies!");
     }
     public void resetAttract() {
         isAttractive = false;
+    }
+    public void triggerJoinText() {
+        MenuStory.showStory(joinText);
     }
     public boolean isKnockedOut() {
         if (hp == 0) {
@@ -85,8 +91,5 @@ public class Animal {
     }
     public boolean getAttractStatus() {
         return isAttractive;
-    }
-    public int getDeezNuts() {
-        return seeds;
     }
 }

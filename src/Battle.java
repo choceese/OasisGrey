@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -163,22 +165,21 @@ public class Battle {
             System.out.println(" ");
             System.out.println("(1) Sand Spray: deal " + a.getBasic() + " damage to ALL enemies.");
             System.out.println("(2) Ambush "+CYAN+"(needs 2 water) "+RESET+": do " + a.getSpecial() + " damage to an enemy who is NOT attacking.");
-            System.out.println("*Enemies with the 'MULTI-ATTACK' and 'ATTACK ALL' intent are also considered attacking.");
         }
         else if (a.getLabel().equals("tortoise")) {
             System.out.println("");
-            System.out.println("(1) Shell Bash: block " + a.getBasic() + "damage OR do " + a.getBasic() + " damage.");
+            System.out.println("(1) Shell Bash: block 4 damage OR do 4 damage.");
             System.out.println("(2) Hunker Down " +CYAN+ "(needs 4 water) " +RESET+ ": Gain 14 block. ALL enemy attacks go to this animal.");
         }
         else if (a.getLabel().equals("squirrel")) {
             System.out.println("");
-            System.out.println("(1) Nibble: deal " + a.getBasic() + " damage.");
-            System.out.println("(2) Seed Storm: " +CYAN+ "(needs 5 water) " +RESET+ ": deal " + a.getSpecial() + " damage X times (" +turnCounter+ " time(s)). X increases by 1 every turn.");
+            System.out.println("(1) Nibble: deal 3 damage.");
+            System.out.println("(2) Seed Storm: " +CYAN+ "(needs 5 water) " +RESET+ ": deal 4 damage X times (" +turnCounter+ " time(s)). X increases by 1 every turn.");
         }
         else if (a.getLabel().equals("pupfish")) {
             System.out.println("");
-            System.out.println("(1) Hydrokinesis: Freeze 3 water OR deal " + a.getBasic() + " damage.");
-            System.out.println("(2) Flash Flood: " +CYAN+ "(needs 4 water) " +RESET+ ": deal " + a.getSpecial() + " damage to ALL enemies IF there are three or more enemies.");
+            System.out.println("(1) Hydrokinesis: Freeze 3 water OR deal 3 damage.");
+            System.out.println("(2) Flash Flood: " +CYAN+ "(needs 4 water) " +RESET+ ": deal 10 damage to ALL enemies IF there are three or more enemies.");
         }
     }
     public boolean everythingAboutBasic(Animal a) {
@@ -192,6 +193,7 @@ public class Battle {
                 return false;
             }
             e.takeDamage(value);
+            pause(1500);
         }
         else if (label.equals("owl") || label.equals("tortoise") || label.equals("pupfish")) {
             System.out.println("Choose Ally (1-6) or Enemy (A-F) target.");
@@ -203,28 +205,27 @@ public class Battle {
                     return false;
                 }
                 eTarget.takeDamage(value);
+                pause(1500);
             }
             else if (scan.hasNextInt()) {
                 Animal aTarget = convertNumberToAnimal(scan);
                 if (aTarget == null) {
                     scan.next(); //DON'T TOUCH THIS LINE
-                    System.out.println("No allies in sight.");
+                    System.out.println("No allies there.");
                     return false;
                 }
                 if (label.equals("owl")) {
                     aTarget.heal(value);
+                    pause(1500);
                 }
                 else if (label.equals("tortoise")) {
                     aTarget.gainBlock(value);
+                    pause(1500);
                 }
                 else if (label.equals("pupfish")) {
                     mizu.gainFreeze(value);
+                    pause(1500);
                 }
-            }
-            else {
-                System.out.println("Invalid input. Please enter a valid target.");
-                scan.next(); 
-                return false;
             }
         }
         else if (a.getLabel().equals("lizard")) {
@@ -345,7 +346,7 @@ public class Battle {
                     mizu.takeEvaporate(2);
                     return true;
                 } else {
-                    System.out.println("Ambush failed: target is planning to attack.");
+                    System.out.println("Ambush failed: target is planning to ATTACK.");
                     return false;
                 }
             }
@@ -356,7 +357,7 @@ public class Battle {
                 }
                 a.gainAttract();
                 a.gainBlock(value);
-                mizu.takeEvaporate(3);
+                mizu.takeEvaporate(4);
                 return true;
             }
             else if (a.getLabel().equals("squirrel")) {
@@ -404,6 +405,17 @@ public class Battle {
         String waterBar = " ~ ".repeat(waterCount);
         String emptyWaterBar = "   ".repeat(filledWater);
         System.out.printf(CYAN+ "WATER {" + waterBar + emptyWaterBar +"} " + mizu.getWater()+RESET);
+        System.out.println();
+        
+            if (mizu.getFreeze() > 0) {
+                String blockText = "[Block: " + mizu.getFreeze() + "]";
+                System.out.print(PINK);
+                System.out.printf(PAD, blockText);
+                System.out.print(RESET);
+            } else {
+                System.out.printf(PAD, " ");
+            }
+        
         System.out.println();
     }
     public void showBattleState() {
@@ -617,11 +629,11 @@ public class Battle {
             for (Animal a : party) {
                 if (a != null && !a.isKnockedOut()) {
                     a.takeDamage(intent.value);
+                    System.out.println(e.getName() + " uses " + intent.label
+            + " on EVERY ANIMAL for " + intent.value);
                     pause(2000);
                 }
             }
-            System.out.println(e.getName() + " uses " + intent.label
-            + " on EVERY ANIMAL for " + intent.value);
         }
         else if (intent.type.equals("MULTI-ATTACK")) {
             Animal target = pickTargetAnimal();
@@ -663,7 +675,7 @@ public class Battle {
             if (target != null) {
                 target.mark(intent.value);
                 System.out.println(e.getName() + " uses " + intent.label
-                    + " on " + target.getName());
+                    + " " +intent.value+" on " + target.getName());
                 pause(1500);
             }
         }
@@ -718,6 +730,7 @@ public class Battle {
             compRate.addCompletion(15);
             System.out.println("Be warned, progress rate has been increased by 15%");
             System.out.println();
+            pause(2000);
         }
         System.out.print("Press enter to continue...");
         scan.nextLine();
