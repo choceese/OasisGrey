@@ -19,9 +19,6 @@ public class DataCenter {
     public int getCompletionRate() {
         return completionRate;
     }
-    public boolean isFull() {
-        return completionRate >= maxRate;
-    }
     public void progressRate() {
         int rate = completionRate;
         int rateCount = rate / 5;

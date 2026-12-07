@@ -6,7 +6,7 @@ public class Map{
         public final int[] nextIds;
         public boolean visited;
 
-        public Node(int id, String nodeType, int[] nextIds, boolean visited){
+        public Node(int id, String nodeType, int[] nextIds){
             this.id = id;
             this.nodeType = nodeType;
             this.nextIds = nextIds;
@@ -25,18 +25,18 @@ public class Map{
         this.scan = scan;
         this.compRate = compRate;
         this.nodes = new Node[]{
-            new Node(0, "START", new int[] { 1 }, false),
-            new Node(1, "CAMP", new int[] { 2, 3 }, false),
-            new Node(2, "OASIS", new int[] { 4 }, false),
-            new Node(3, "CAMP", new int[] { 5 }, false),
-            new Node(4, "CAMP", new int[] { 6 }, false),
-            new Node(5, "OASIS", new int[] { 6, 7 }, false),
-            new Node(6, "CAMP", new int[] { 7, 8 }, false),
-            new Node(7, "CAMP", new int[] { 9 }, false),
-            new Node(8, "OASIS",       new int[] { 10 }, false),
-            new Node(9, "CAMP",        new int[] { 11 }, false),
-            new Node(10, "CAMP",       new int[] { 11 }, false),
-            new Node(11, "FINAL BOSS", new int[] {}, false)
+            new Node(0, "START", new int[] { 1 }),
+            new Node(1, "CAMP", new int[] { 2, 3 }),
+            new Node(2, "OASIS", new int[] { 4 }),
+            new Node(3, "CAMP", new int[] { 5 }),
+            new Node(4, "CAMP", new int[] { 6 }),
+            new Node(5, "OASIS", new int[] { 6, 7 }),
+            new Node(6, "CAMP", new int[] { 7, 8 }),
+            new Node(7, "CAMP", new int[] { 9 }),
+            new Node(8, "OASIS", new int[] { 10 }),
+            new Node(9, "CAMP", new int[] { 11 }),
+            new Node(10, "CAMP", new int[] { 11 }),
+            new Node(11, "FINAL BOSS", new int[] {})
         };
         nodes[0].visited = true;
         this.currentNode = nodes[0];
@@ -132,9 +132,5 @@ public class Map{
 
     public Node getCurrentNode() {
         return currentNode;
-    }
-
-    public boolean isAtFinalBoss() {
-        return "FINAL BOSS".equals(currentNode.nodeType);
     }
 }

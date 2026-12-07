@@ -79,7 +79,7 @@ public class Main {
             if (candidate == null) {
                 continue;
             }
-            
+
             boolean isDuplicate = false;
             for (int i = 0; i < party.length; i++) {
                 if (party[i] == candidate) {
@@ -153,7 +153,9 @@ public class Main {
                         break;
                     }
                     if (current.id == 2) {
-                        addToParty(party, partyPool);
+                        if (!addToParty(party, partyPool)) {
+                            System.out.println("No new animal joined (party is full or none available).");
+                        }
                     } 
                 } else if ("CAMP".equals(current.nodeType)) {
                     Enemy[] campEnemies;
@@ -186,22 +188,34 @@ public class Main {
                     }
 
                     if (current.id == 1) {
-                        addToParty(party, partyPool);
+                        if (!addToParty(party, partyPool)) {
+                            System.out.println("No new animal joined (party is full or none available).");
+                        }
                         MenuStory.showStory("CAMP_1_CLEAR");
                     } else if (current.id == 3 || current.id == 4) {
-                        addToParty(party, partyPool);
+                        if (!addToParty(party, partyPool)) {
+                            System.out.println("No new animal joined (party is full or none available).");
+                        }
                         MenuStory.showStory("CAMP_MID_CLEAR");
                     }else if (current.id == 6) {
-                        addToParty(party, partyPool);
+                        if (!addToParty(party, partyPool)) {
+                            System.out.println("No new animal joined (party is full or none available).");
+                        }
                         MenuStory.showStory("CAMP_MID_CLEAR");
                     } else if(current.id == 7) {
-                        addToParty(party, partyPool);
+                        if (!addToParty(party, partyPool)) {
+                            System.out.println("No new animal joined (party is full or none available).");
+                        }
                         MenuStory.showStory("CAMP_MID_CLEAR");
                     }else if(current.id == 9) {
-                        addToParty(party, partyPool);
+                        if (!addToParty(party, partyPool)) {
+                            System.out.println("No new animal joined (party is full or none available).");
+                        }
                         MenuStory.showStory("CAMP_MID_CLEAR");
                     }else {
-                        addToParty(party, partyPool);
+                        if (!addToParty(party, partyPool)) {
+                            System.out.println("No new animal joined (party is full or none available).");
+                        }
                         MenuStory.showStory("CAMP_MID_CLEAR");
                     }
                 } else if ("FINAL BOSS".equals(current.nodeType)) {

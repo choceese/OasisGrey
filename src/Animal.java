@@ -20,10 +20,6 @@ public class Animal {
         this.isAttractive = isAttractive;
         this.joinText = joinText;
     }
-    public void describe () {
-        System.out.println(label);
-        System.out.println("HP: " + hp + "/" + maxHP);
-    }
     public void mark(int bonus) {
         markBonus += bonus;
     }

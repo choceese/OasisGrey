@@ -105,7 +105,7 @@ public class Battle {
             }
         }
     }
-    public int readNumber(int limit) { //probably not needed
+    public int readNumber(int limit) {
         while (true) {
             if (!scan.hasNextInt()) {
                 System.out.println("Invalid input. Please enter a number.");
@@ -166,18 +166,18 @@ public class Battle {
         }
         else if (a.getLabel().equals("tortoise")) {
             System.out.println("");
-            System.out.println("(1) Shell Bash: block 4 damage OR do 4 damage.");
-            System.out.println("(2) Hunker Down " +CYAN+ "(needs 4 water) " +RESET+ ": Gain 14 block. ALL enemy attacks go to this animal.");
+            System.out.println("(1) Shell Bash: block " + a.getBasic() + " damage OR do " + a.getBasic() + " damage.");
+            System.out.println("(2) Hunker Down " +CYAN+ "(needs 4 water) " +RESET+ ": Gain " + a.getSpecial() + " block. ALL enemy attacks go to this animal.");
         }
         else if (a.getLabel().equals("squirrel")) {
             System.out.println("");
-            System.out.println("(1) Nibble: deal 3 damage.");
-            System.out.println("(2) Seed Storm: " +CYAN+ "(needs 5 water) " +RESET+ ": deal 4 damage X times (" +turnCounter+ " time(s)). X increases by 1 every turn.");
+            System.out.println("(1) Nibble: deal " + a.getBasic() + " damage.");
+            System.out.println("(2) Seed Storm: " +CYAN+ "(needs 5 water) " +RESET+ ": deal " + a.getSpecial() + " damage X times (" +turnCounter+ " time(s)). X increases by 1 every turn.");
         }
         else if (a.getLabel().equals("pupfish")) {
             System.out.println("");
-            System.out.println("(1) Hydrokinesis: Freeze 3 water OR deal 3 damage.");
-            System.out.println("(2) Flash Flood: " +CYAN+ "(needs 4 water) " +RESET+ ": deal 10 damage to ALL enemies IF there are three or more enemies.");
+            System.out.println("(1) Hydrokinesis: Freeze " + a.getBasic() + " water OR deal " + a.getBasic() + " damage.");
+            System.out.println("(2) Flash Flood: " +CYAN+ "(needs 4 water) " +RESET+ ": deal " + a.getSpecial() + " damage to ALL enemies IF there are three or more enemies.");
         }
     }
     public boolean everythingAboutBasic(Animal a) {
@@ -224,6 +224,11 @@ public class Battle {
                     mizu.gainFreeze(value);
                     pause(1500);
                 }
+            }
+            else {
+                scan.next();
+                System.out.println("Invalid target input.");
+                return false;
             }
         }
         else if (a.getLabel().equals("lizard")) {
@@ -385,18 +390,6 @@ public class Battle {
             return false;
         }
 
-    /*public void printPartyChoices() {
-        System.out.println(" ");
-        for (int i = 0; i < party.length; i++) {
-            if (party[i] != null && !party[i].isKnockedOut()) {
-                String animalBlock = (party[i].getBlock() > 0) ? " [Block: " + party[i].getBlock() + "]" : "";
-                String animalActed = (hasActed != null && hasActed[i]) ? " [Has Acted] " : "";
-                System.out.println((i + 1) + ") " + ORANGE + party[i].getName() + RESET
-                + CORAL + " (" + party[i].getHP() + "/" + party[i].getMaxHp() + ")" + RESET
-                + GOLD + animalBlock + RESET + animalActed);
-            }
-        }
-    }*/
     public void showWaterBar() {
         int waterCount = mizu.getWater()/5;
         int filledWater = mizu.getMaxWater()/5-mizu.getWater()/5;
