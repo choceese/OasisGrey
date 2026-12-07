@@ -76,6 +76,10 @@ public class Main {
         for (int attempts = 0; attempts < 50; attempts++) {
             Animal candidate = partyPool[rnd.nextInt(partyPool.length)];
             
+            if (candidate == null) {
+                continue;
+            }
+            
             boolean isDuplicate = false;
             for (int i = 0; i < party.length; i++) {
                 if (party[i] == candidate) {

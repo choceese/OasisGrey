@@ -1,5 +1,3 @@
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -408,7 +406,7 @@ public class Battle {
         System.out.println();
         
             if (mizu.getFreeze() > 0) {
-                String blockText = "[Block: " + mizu.getFreeze() + "]";
+                String blockText = "[Freeze: " + mizu.getFreeze() + "]";
                 System.out.print(PINK);
                 System.out.printf(PAD, blockText);
                 System.out.print(RESET);
